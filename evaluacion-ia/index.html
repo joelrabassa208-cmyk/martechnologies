@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://mar-technologies.onrender.com; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evaluación de IA para empresas y agencias | MAR Technologies</title>
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Dancing+Script:wght@500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261118b">
 <script src="../assets/site.js?v=20261118" defer></script>
-<script src="../assets/evaluacion.js?v=20261121" defer></script>
+<script src="../assets/precios.js?v=20261129" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -36,20 +36,27 @@
 </a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"></path></svg></button>
 <nav id="site-nav" aria-label="Principal" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap">
-<a href="../historia/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Nuestra historia</a>
-<a href="../evaluacion-ia/" aria-current="page" style="position: relative; color: #F4F7FB; text-decoration: none; font-size: 15px; padding: 10px 0">Evaluación de IA</a>
-<a href="../servicios/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Servicios</a>
-<a href="../ofertas/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Ofertas<span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(61,214,245,0.14); color: #9FE9FF; vertical-align: 2px">-50%</span></a>
-<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-software">Software <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-software">Software <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 <div class="nav-dd-menu" id="dd-software">
-<a href="../proyectos/">Proyectos<span>Casos y desarrollos a medida</span></a>
-<a href="../manu/">MANU<span>Agente de IA para tu negocio</span></a>
 <a href="../mar-ventas/">MAR Ventas<span>Mercado Libre + ContaGram</span></a>
-<a href="../datalab/">DataLab<span>Análisis de datos con IA · Nuevo</span></a>
+<a href="../datalab/">DataLab<span>Análisis de datos con IA</span></a>
+<a href="../manu/">MANU<span>Agente de IA para tu negocio</span></a>
 </div></div>
-<a href="../como-trabajamos/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Cómo trabajamos</a>
-<a href="../alianzas/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Alianzas</a>
-<a href="../diagnostico/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Diagnóstico</a>
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-servicios">Servicios <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="nav-dd-menu" id="dd-servicios">
+<a href="../servicios/">Desarrollo a medida<span>Software, apps, web y automatización</span></a>
+<a href="../evaluacion-ia/">Evaluación de IA<span>Probamos tu asistente antes que tus clientes</span></a>
+<a href="../seguridad/">Revisión de seguridad<span>Los puntos débiles de tu software · Nuevo</span></a>
+<a href="../diagnostico/">Diagnóstico gratis<span>En 5 minutos, por dónde empezar</span></a>
+</div></div>
+<a href="../ofertas/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Ofertas<span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(61,214,245,0.14); color: #9FE9FF; vertical-align: 2px">-50%</span></a>
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-nosotros">Nosotros <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="nav-dd-menu" id="dd-nosotros">
+<a href="../historia/">Nuestra historia<span>Quiénes somos</span></a>
+<a href="../como-trabajamos/">Cómo trabajamos<span>Etapas, plazos y forma de pago</span></a>
+<a href="../proyectos/">Proyectos<span>Casos y desarrollos</span></a>
+<a href="../alianzas/">Alianzas<span>Trabajemos juntos</span></a>
+</div></div>
 <a href="../contacto/" style="background: linear-gradient(135deg,#4C8DFF,#3DD6F5); color: #05070C; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: 0 0 24px rgba(76,141,255,0.35)">Contacto</a>
 </nav>
 </div>
@@ -111,12 +118,12 @@
 <div class="moneda" role="group" aria-label="Moneda" style="display: inline-flex; border: 1px solid #2B3850; border-radius: 12px; padding: 4px; gap: 4px"><button type="button" data-moneda="usd" aria-pressed="true" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 9px; font: inherit; font-size: 15px; cursor: pointer; background: rgba(76,141,255,0.22); color: #F4F7FB">USD</button><button type="button" data-moneda="ars" aria-pressed="false" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 9px; font: inherit; font-size: 15px; cursor: pointer; background: transparent; color: #AAB7CA">Pesos ARG</button></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 280px; background: rgba(17,24,38,0.75); border: 1px solid rgba(198,207,220,0.14); border-radius: 22px; padding: 28px; display: flex; flex-direction: column"><p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #3DD6F5">UNA VEZ</p><h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Evaluación inicial</h3><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600"><span data-usd="USD 600" data-ars="$550.000">USD 600</span> <span style="font-size: 16px; color: #AAB7CA; font-weight: 400"></span></p><ul style="margin: 16px 0 0; padding-left: 20px; color: #C9D4E6; font-size: 16px"><li>Un asistente, entre 20 y 30 casos</li><li>Informe con cada falla y su corrección</li><li>Una segunda corrida después de los cambios</li></ul></div>
-<div style="flex: 1 1 280px; background: rgba(17,24,38,0.75); border: 1px solid rgba(198,207,220,0.14); border-radius: 22px; padding: 28px; border-color: rgba(61,214,245,0.45); display: flex; flex-direction: column"><p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #3DD6F5">LA MÁS ELEGIDA</p><h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Evaluación con corrección</h3><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600"><span data-usd="USD 1.000" data-ars="$950.000">USD 1.000</span> <span style="font-size: 16px; color: #AAB7CA; font-weight: 400"></span></p><ul style="margin: 16px 0 0; padding-left: 20px; color: #C9D4E6; font-size: 16px"><li>Todo lo de la evaluación inicial</li><li>Aplicamos los cambios a las instrucciones y al manual del asistente</li><li>Corremos de nuevo hasta que pase</li></ul></div>
-<div style="flex: 1 1 280px; background: rgba(17,24,38,0.75); border: 1px solid rgba(198,207,220,0.14); border-radius: 22px; padding: 28px; display: flex; flex-direction: column"><p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #3DD6F5">TODOS LOS MESES</p><h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Seguimiento mensual</h3><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600"><span data-usd="USD 250" data-ars="$190.000">USD 250</span> <span style="font-size: 16px; color: #AAB7CA; font-weight: 400">/ mes</span></p><ul style="margin: 16px 0 0; padding-left: 20px; color: #C9D4E6; font-size: 16px"><li>Evaluamos cada vez que cambian algo</li><li>Sumamos casos con lo que fallen tus clientes</li><li>Informe mensual</li></ul></div>
+<div style="flex: 1 1 280px; background: rgba(17,24,38,0.75); border: 1px solid rgba(198,207,220,0.14); border-radius: 22px; padding: 28px; display: flex; flex-direction: column"><p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #3DD6F5">UNA VEZ</p><h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Evaluación inicial</h3><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600"><span data-usd-num="600">USD 600</span> <span style="font-size: 16px; color: #AAB7CA; font-weight: 400"></span></p><ul style="margin: 16px 0 0; padding-left: 20px; color: #C9D4E6; font-size: 16px"><li>Un asistente, entre 20 y 30 casos</li><li>Informe con cada falla y su corrección</li><li>Una segunda corrida después de los cambios</li></ul></div>
+<div style="flex: 1 1 280px; background: rgba(17,24,38,0.75); border: 1px solid rgba(198,207,220,0.14); border-radius: 22px; padding: 28px; border-color: rgba(61,214,245,0.45); display: flex; flex-direction: column"><p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #3DD6F5">LA MÁS ELEGIDA</p><h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Evaluación con corrección</h3><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600"><span data-usd-num="1000">USD 1.000</span> <span style="font-size: 16px; color: #AAB7CA; font-weight: 400"></span></p><ul style="margin: 16px 0 0; padding-left: 20px; color: #C9D4E6; font-size: 16px"><li>Todo lo de la evaluación inicial</li><li>Aplicamos los cambios a las instrucciones y al manual del asistente</li><li>Corremos de nuevo hasta que pase</li></ul></div>
+<div style="flex: 1 1 280px; background: rgba(17,24,38,0.75); border: 1px solid rgba(198,207,220,0.14); border-radius: 22px; padding: 28px; display: flex; flex-direction: column"><p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #3DD6F5">TODOS LOS MESES</p><h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Seguimiento mensual</h3><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600"><span data-usd-num="250">USD 250</span> <span style="font-size: 16px; color: #AAB7CA; font-weight: 400">/ mes</span></p><ul style="margin: 16px 0 0; padding-left: 20px; color: #C9D4E6; font-size: 16px"><li>Evaluamos cada vez que cambian algo</li><li>Sumamos casos con lo que fallen tus clientes</li><li>Informe mensual</li></ul></div>
 </div>
 <p id="nota-moneda" style="margin: 16px 0 0; font-size: 15px; color: #AAB7CA">Precios en dólares estadounidenses (USD), para empresas fuera de Argentina.</p>
-<p style="margin: 6px 0 0; font-size: 15px; color: #C9D4E6"><strong style="color: #F4F7FB">Lanzamiento:</strong> 30% de descuento para los primeros 3 clientes que nos dejen contar su caso.</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #C9D4E6"><strong style="color: #F4F7FB">Lanzamiento:</strong> 50% de descuento en todos los servicios, en propuestas aprobadas hasta el 03/05/2027.</p>
 </div>
 </section>
 <section id="preguntas">
