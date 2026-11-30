@@ -320,3 +320,85 @@
   }, { threshold: 0.25 });
   vids.forEach(function (v) { io.observe(v); });
 })();
+
+// Núcleo en panal: celdas hexagonales que se desvanecen hacia los bordes. Entran rutas de luz hacia el logo, el logo
+// emite una onda y salen rutas hacia el otro lado (de izquierda a derecha en pantallas anchas, de arriba abajo en el celular).
+// Solo se anima la opacidad (y la escala de un aro): nada de 3D ni sombras. Se pausa cuando no está en pantalla.
+(function () {
+  var svg = document.getElementById('panal');
+  if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg', S = 21, R3 = Math.sqrt(3);
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  function centro(q, r) { return [S * 1.5 * q, S * R3 * (r + q / 2)]; }
+  function hex(q, r, m) {
+    var c = centro(q, r), p = [];
+    for (var i = 0; i < 6; i++) { var t = i * Math.PI / 3; p.push((c[0] + (S - m) * Math.cos(t)).toFixed(1) + ',' + (c[1] + (S - m) * Math.sin(t)).toFixed(1)); }
+    return p.join(' ');
+  }
+  function dist(q, r) { return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); }
+  // celdas de fondo: se desvanecen a lo ancho (más lejos hacia los costados que hacia arriba y abajo)
+  for (var q = -16; q <= 16; q++) for (var r = -16; r <= 16; r++) {
+    var d = dist(q, r); if (!d) continue;
+    var c = centro(q, r), f = 1 - Math.sqrt(Math.pow(c[0] / 520, 2) + Math.pow(c[1] / 290, 2));
+    if (f <= 0.03) continue;
+    var op = Math.min(0.95, Math.pow(f, 1.6) * 1.15);
+    el('polygon', { points: hex(q, r, 2), fill: '#0B1B55', stroke: '#2A56D6', 'stroke-width': 1.2, opacity: op.toFixed(2) });
+    if (d <= 6 && (q * 7 + r * 13 + 200) % 5 === 0) {
+      var b = el('polygon', { points: hex(q, r, 2), fill: '#4C8DFF', 'class': 'br' });
+      b.style.animationDelay = (-((q * 3 + r * 5 + 60) % 6)) + 's';
+    }
+  }
+  var rutas = el('g', {});
+  var aro = el('polygon', { points: hex(0, 0, 2), fill: 'none', stroke: '#3DD6F5', 'stroke-width': 2, opacity: 0 });
+  el('polygon', { points: hex(0, 0, -11), fill: '#050A1C', stroke: '#3DD6F5', 'stroke-width': 2.4 });
+  var g = el('g', { transform: 'scale(0.66)' });
+  var p1 = document.createElementNS(NS, 'path'); p1.setAttribute('d', 'M0 -26L17 12H9L0 -8L-9 12H-17Z'); p1.setAttribute('fill', '#DFF6FF'); g.appendChild(p1);
+  var p2 = document.createElementNS(NS, 'path'); p2.setAttribute('d', 'M-28 18C-17 11 -8 24 2 17C10 12 20 14 28 18'); p2.setAttribute('fill', 'none');
+  p2.setAttribute('stroke', '#9FE9FF'); p2.setAttribute('stroke-width', '3'); p2.setAttribute('stroke-linecap', 'round'); g.appendChild(p2);
+  if (calmo || !svg.animate) return;
+
+  var VEC = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]], LARGO = 4;
+  function vertical() { return window.innerWidth <= 820; }
+  // camino de LARGO celdas desde el borde (del lado «signo») hasta pegado al centro
+  function camino(signo) {
+    var eje = vertical() ? 1 : 0, cand = [];
+    for (var q = -LARGO; q <= LARGO; q++) for (var r = -LARGO; r <= LARGO; r++) {
+      if (dist(q, r) !== LARGO) continue;
+      var c = centro(q, r); if (c[eje] * signo > S * 2.5) cand.push([q, r]);
+    }
+    var cel = cand[Math.floor(Math.random() * cand.length)], out = [cel];
+    while (dist(cel[0], cel[1]) > 1) {
+      var d = dist(cel[0], cel[1]), ops = [];
+      VEC.forEach(function (v) { var n = [cel[0] + v[0], cel[1] + v[1]]; if (dist(n[0], n[1]) === d - 1) ops.push(n); });
+      cel = ops[Math.floor(Math.random() * ops.length)]; out.push(cel);
+    }
+    return out;
+  }
+  function encender(cel, color, espera) {
+    var h = document.createElementNS(NS, 'polygon');
+    h.setAttribute('points', hex(cel[0], cel[1], 2)); h.setAttribute('fill', color); h.setAttribute('opacity', 0); rutas.appendChild(h);
+    var an = h.animate([{ opacity: 0 }, { opacity: 1, offset: 0.22 }, { opacity: 0 }], { duration: 1100, delay: espera, easing: 'linear' });
+    an.onfinish = function () { h.remove(); };
+  }
+  var activo = false, reloj = 0;
+  function ciclo() {
+    if (!activo) return;
+    for (var i = 0; i < 3; i++) {
+      camino(-1).forEach(function (c, k) { encender(c, '#3DD6F5', k * 250); });
+      camino(1).reverse().forEach(function (c, k) { encender(c, '#9FE9FF', 1500 + k * 250); });
+    }
+    aro.animate([{ opacity: 0, transform: 'scale(1)' }, { opacity: 0.9, offset: 0.3 }, { opacity: 0, transform: 'scale(2.6)' }], { duration: 1400, delay: 1000, easing: 'ease-out' });
+    reloj = setTimeout(ciclo, 5000);
+  }
+  function prender(si) {
+    si = si && !document.hidden;
+    if (si === activo) return;
+    activo = si; svg.classList.toggle('quieto', !si);
+    clearTimeout(reloj); if (si) ciclo();
+  }
+  var visible = false;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; prender(visible); }, { threshold: 0.05 }).observe(svg);
+  else { visible = true; prender(true); }
+  document.addEventListener('visibilitychange', function () { prender(visible); });
+})();
