@@ -322,51 +322,35 @@
 })();
 
 // Secuencia de la IA: el avance del scroll (0 a 1) mueve todo. Solo opacidad y transform, un cálculo por cuadro.
+// 1) aparece de a poco, de medio cuerpo  2) hace la reverencia y ofrece la mano  3) las palabras salen de a una sobre la palma
 (function () {
   var sec = document.getElementById('secuencia');
   if (!sec) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var q = function (s) { return sec.querySelector(s); }, qa = function (s) { return [].slice.call(sec.querySelectorAll(s)); };
-  var walk = q('.seq-walk'), face = q('.seq-face'), bow = q('.seq-bow'), caps = qa('.seq-cap'), ins = qa('.seq-in li'), outs = qa('.seq-out li');
-  if (!walk || !face || !bow) return;
+  var face = sec.querySelector('.seq-face'), bow = sec.querySelector('.seq-bow'), outs = [].slice.call(sec.querySelectorAll('.seq-out li'));
+  if (!face || !bow) return;
   sec.classList.add('seq-on');
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function tramo(p, a, b) { return cl((p - a) / (b - a)); }          // 0 antes de a, 1 después de b
   function suave(t) { return t * t * (3 - 2 * t); }
+  var pend = false;
   function pintar() {
     pend = false;
     var r = sec.getBoundingClientRect(), alto = window.innerHeight, total = r.height - alto;
     if (r.bottom < -50 || r.top > alto + 50 || total <= 0) return;
-    var p = cl(-r.top / total);
-    // 1) llega caminando: de lejos (chica, arriba, sobre el horizonte) a cerca
-    var a = suave(tramo(p, 0, 0.36)), z = suave(tramo(p, 0.36, 0.46));   // z: último tramo, se acerca a la cara
-    walk.style.transform = 'translate3d(0,' + ((1 - a) * 16 + z * 20) + 'vh,0) scale(' + (0.2 + 0.8 * a + z * 1.7) + ')';
-    walk.style.opacity = (0.75 + 0.25 * tramo(p, 0, 0.1)) * (1 - tramo(p, 0.37, 0.45));
-    // 2) de frente
-    var f = tramo(p, 0.36, 0.44);
-    face.style.opacity = f * (1 - tramo(p, 0.56, 0.64));
-    face.style.transform = 'scale(' + (0.9 + 0.1 * suave(tramo(p, 0.36, 0.56))) + ')';
-    // 3) reverencia y mano
-    var b = tramo(p, 0.56, 0.64);
-    bow.style.opacity = b;
-    bow.style.transform = 'scale(' + (1.06 - 0.06 * suave(tramo(p, 0.56, 0.7))) + ')';
-    // entradas: se van hacia la IA mientras llega
-    ins.forEach(function (li, i) {
-      var t = suave(tramo(p, 0.12 + i * 0.04, 0.3 + i * 0.04));
-      li.style.opacity = 1 - t;
-      li.style.transform = 'translate3d(0,' + (t * 60) + 'px,0) scale(' + (1 - 0.35 * t) + ')';
-    });
-    // salidas: aparecen de a una sobre la palma
+    // empieza a aparecer un poco antes de que el escenario quede fijo, para que no se vea vacío al llegar
+    var p = cl(-r.top / total), entrada = cl(1 - r.top / (alto * 0.6));
+    var ap = Math.max(suave(tramo(p, 0, 0.24)), entrada * 0.22);
+    face.style.opacity = ap * (1 - tramo(p, 0.4, 0.52));
+    face.style.transform = 'scale(' + (1.07 - 0.07 * suave(tramo(p, 0, 0.3))) + ')';
+    bow.style.opacity = tramo(p, 0.4, 0.52);
+    bow.style.transform = 'scale(' + (1.05 - 0.05 * suave(tramo(p, 0.4, 0.6))) + ')';
     outs.forEach(function (li, i) {
-      var t = suave(tramo(p, 0.68 + i * 0.065, 0.76 + i * 0.065));
+      var t = suave(tramo(p, 0.58 + i * 0.095, 0.66 + i * 0.095));
       li.style.opacity = t;
-      li.style.transform = 'translate3d(0,' + ((1 - t) * 22) + 'px,0) scale(' + (0.92 + 0.08 * t) + ')';
+      li.style.transform = 'translate3d(0,' + ((1 - t) * 26) + 'px,0) scale(' + (0.9 + 0.1 * t) + ')';
     });
-    // títulos
-    var c = [1 - tramo(p, 0.3, 0.38), tramo(p, 0.38, 0.44) * (1 - tramo(p, 0.56, 0.62)), tramo(p, 0.62, 0.68)];
-    caps.forEach(function (el, i) { el.style.opacity = c[i]; });
   }
-  var pend = false;
   function pedir() { if (!pend) { pend = true; requestAnimationFrame(pintar); } }
   window.addEventListener('scroll', pedir, { passive: true });
   window.addEventListener('resize', pedir);
