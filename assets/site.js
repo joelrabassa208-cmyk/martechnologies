@@ -307,3 +307,16 @@
   }, { threshold: 0.6 });
   document.querySelectorAll('[data-count]').forEach(function (n) { co.observe(n); });
 })();
+
+// Videos: el de la portada arranca al cargar; el de la historia, cuando se llega a verlo. Con «reducir movimiento» queda la imagen fija.
+(function () {
+  var vids = document.querySelectorAll('video[data-autovideo]');
+  if (!vids.length) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tocar = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  if (!('IntersectionObserver' in window)) { vids.forEach(tocar); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) tocar(e.target); else e.target.pause(); });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
