@@ -261,3 +261,5 @@ a{color:#8DB6FF}a:hover{color:#C9DCFF}
 .seq-on .seq-stage{position:sticky;top:0;height:100vh;height:100svh}
 .seq-on .seq-face{display:block!important}
 .seq-on .seq-face,.seq-on .seq-bow,.seq-on .seq-out li{will-change:transform,opacity;opacity:0}
+.seq-con{position:relative;z-index:3;margin:6px 0 0;max-width:34em;text-align:center;font-size:clamp(14px,1.9vh,17px);line-height:1.45;color:#AAB7CA}
+.seq-con b{font-weight:600;color:#E6EDF7}
