@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Dancing+Script:wght@500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130f">
-<script src="assets/site.js?v=20261130d" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261130g">
+<script src="assets/site.js?v=20261130g" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -63,11 +63,11 @@
 </header>
 <main id="contenido" class="view" tabindex="-1">
 
-<!-- HERO -->
-<section id="inicio" data-spot="hero" style="position: relative; padding: 88px 0 0; --mx: 50%; --my: 30%; --sx: 0px">
+<!-- PORTADA + SECUENCIA en un solo escenario: el título se desvanece con el scroll y aparece la IA (ver assets/site.js) -->
+<section id="inicio" class="seq" data-spot="hero" aria-labelledby="seq-title" style="position: relative; --mx: 50%; --my: 30%; --sx: 0px">
+<div class="seq-stage">
 <div aria-hidden="true" class="herobg herobg-mar" style="position: absolute; inset: 0; opacity: 0.9"><video class="herovid" muted loop playsinline preload="none" poster="assets/mar-poster.jpg" data-autovideo="hero" tabindex="-1"><source src="assets/mar.mp4" type="video/mp4"></video></div>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,12,0.85) 0%, rgba(11,26,68,0.35) 40%, rgba(40,85,217,0.22) 65%, #05070C 100%); mix-blend-mode: normal"></div>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: #2855D9; mix-blend-mode: color; opacity: 0.55"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(rgba(198,207,220,0.16) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%)"></div>
 <div aria-hidden="true" style="position: absolute; left: 50%; top: -220px; width: 1100px; height: 640px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(40,85,217,0.55), rgba(61,214,245,0.10) 60%, transparent); filter: blur(30px)"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1000px; pointer-events: none; overflow: hidden; transform: translateX(var(--sx)); transition: transform .8s cubic-bezier(.2,.7,.2,1)">
@@ -75,9 +75,8 @@
 <div style="position: absolute; left: 50%; top: -120px; width: 520px; height: 240px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(220,245,255,0.55), rgba(61,214,245,0.18) 50%, transparent); filter: blur(18px)"></div>
 </div>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--mx) var(--my), rgba(76,141,255,0.16), transparent 70%)"></div>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 360px; background-image: linear-gradient(rgba(76,141,255,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(76,141,255,0.22) 1px, transparent 1px); background-size: 64px 64px; transform: perspective(520px) rotateX(62deg); transform-origin: bottom; -webkit-mask-image: linear-gradient(to top, #000, transparent 85%); mask-image: linear-gradient(to top, #000, transparent 85%)"></div>
 
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); text-align: center">
+<div class="seq-hero"><div class="seq-hero-in" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); text-align: center">
 <p style="margin: 0 auto 28px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(141,182,255,0.30); background: rgba(17,24,39,0.6); border-radius: 999px; padding: 7px 16px 7px 10px; font-size: 14px; color: #C9D4E6">
 <span class="blink" style="width: 8px; height: 8px; border-radius: 50%; background: #3DD6F5; box-shadow: 0 0 12px #3DD6F5"></span>
 Software · Automatización · Inteligencia artificial
@@ -90,14 +89,8 @@ Software · Automatización · Inteligencia artificial
 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#8DB6FF"></circle><path d="M6.5 5.2v5.6L11 8z" fill="#8DB6FF"></path></svg>Conocer nuestros servicios</span></a>
 </div>
 </div>
+</div>
 
-<div style="height: 88px"></div>
-</section>
-
-<!-- SECUENCIA: la IA llega caminando sobre el mar, hace una reverencia y entrega (avanza con el scroll; ver assets/site.js) -->
-<section id="secuencia" class="seq" aria-labelledby="seq-title">
-<div class="seq-stage">
-<div class="seq-mar" aria-hidden="true"></div>
 <div class="seq-top">
 <p class="seq-eye">// ASÍ TRABAJA NUESTRA IA</p>
 <h2 id="seq-title" class="seq-sr">La IA de MAR: lo que hace por tu negocio</h2>

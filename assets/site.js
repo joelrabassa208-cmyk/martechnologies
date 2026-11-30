@@ -321,38 +321,55 @@
   vids.forEach(function (v) { io.observe(v); });
 })();
 
-// Secuencia de la IA: el avance del scroll (0 a 1) mueve todo. Solo opacidad y transform, un cálculo por cuadro.
-// 1) aparece de a poco, de medio cuerpo  2) hace la reverencia y ofrece la mano  3) las palabras salen de a una sobre la palma
+// Portada + secuencia en un solo escenario. El avance del scroll (0 a 1) mueve todo; solo opacidad y transform.
+// 0) título y botones  1) se desvanecen y aparece la IA de a poco  2) reverencia y mano  3) palabras de a una sobre la palma
 (function () {
-  var sec = document.getElementById('secuencia');
+  var sec = document.querySelector('#inicio.seq');
   if (!sec) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var face = sec.querySelector('.seq-face'), bow = sec.querySelector('.seq-bow'), outs = [].slice.call(sec.querySelectorAll('.seq-out li'));
-  if (!face || !bow) return;
+  var q = function (s) { return sec.querySelector(s); };
+  var hero = q('.seq-hero'), heroIn = q('.seq-hero-in'), face = q('.seq-face'), bow = q('.seq-bow');
+  var extras = [q('.seq-top'), q('.seq-con'), q('.seq-pie')].filter(Boolean), outs = [].slice.call(sec.querySelectorAll('.seq-out li'));
+  if (!hero || !heroIn || !face || !bow) return;
   sec.classList.add('seq-on');
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function tramo(p, a, b) { return cl((p - a) / (b - a)); }          // 0 antes de a, 1 después de b
   function suave(t) { return t * t * (3 - 2 * t); }
-  var pend = false;
+  // en pantallas bajas, el bloque del título se achica lo justo para que los botones no queden cortados
+  var stage = q('.seq-stage'), cab = document.querySelector('header'), nav = 73;
+  function ajustar() {
+    if (cab) { nav = Math.round(cab.getBoundingClientRect().height) || 73; sec.style.setProperty('--nav', nav + 'px'); }
+    heroIn.style.setProperty('--ajuste', 1);
+    var libre = hero.clientHeight - 36, alto = heroIn.scrollHeight;
+    heroIn.style.setProperty('--ajuste', alto > libre && alto > 0 ? Math.max(0.6, libre / alto).toFixed(3) : 1);
+  }
+  var pend = false, visto = null;
   function pintar() {
     pend = false;
-    var r = sec.getBoundingClientRect(), alto = window.innerHeight, total = r.height - alto;
+    var r = sec.getBoundingClientRect(), alto = window.innerHeight, total = r.height - stage.offsetHeight;
     if (r.bottom < -50 || r.top > alto + 50 || total <= 0) return;
-    // empieza a aparecer un poco antes de que el escenario quede fijo, para que no se vea vacío al llegar
-    var p = cl(-r.top / total), entrada = cl(1 - r.top / (alto * 0.6));
-    var ap = Math.max(suave(tramo(p, 0, 0.24)), entrada * 0.22);
-    face.style.opacity = ap * (1 - tramo(p, 0.4, 0.52));
-    face.style.transform = 'scale(' + (1.07 - 0.07 * suave(tramo(p, 0, 0.3))) + ')';
-    bow.style.opacity = tramo(p, 0.4, 0.52);
-    bow.style.transform = 'scale(' + (1.05 - 0.05 * suave(tramo(p, 0.4, 0.6))) + ')';
+    var p = cl((nav - r.top) / total);
+    var h = 1 - suave(tramo(p, 0.02, 0.15));
+    hero.style.opacity = h;
+    hero.style.transform = 'translate3d(0,' + (-(1 - h) * 36) + 'px,0)';
+    var oculto = h < 0.02;
+    if (oculto !== visto) { visto = oculto; hero.style.visibility = oculto ? 'hidden' : 'visible'; }
+    var e = tramo(p, 0.17, 0.3);
+    extras.forEach(function (el) { el.style.opacity = e; });
+    face.style.opacity = suave(tramo(p, 0.15, 0.34)) * (1 - tramo(p, 0.48, 0.58));
+    face.style.transform = 'scale(' + (1.07 - 0.07 * suave(tramo(p, 0.15, 0.38))) + ')';
+    bow.style.opacity = tramo(p, 0.48, 0.58);
+    bow.style.transform = 'scale(' + (1.05 - 0.05 * suave(tramo(p, 0.48, 0.64))) + ')';
     outs.forEach(function (li, i) {
-      var t = suave(tramo(p, 0.58 + i * 0.095, 0.66 + i * 0.095));
+      var t = suave(tramo(p, 0.64 + i * 0.08, 0.71 + i * 0.08));
       li.style.opacity = t;
       li.style.transform = 'translate3d(0,' + ((1 - t) * 26) + 'px,0) scale(' + (0.9 + 0.1 * t) + ')';
     });
   }
   function pedir() { if (!pend) { pend = true; requestAnimationFrame(pintar); } }
   window.addEventListener('scroll', pedir, { passive: true });
-  window.addEventListener('resize', pedir);
-  pintar();
+  window.addEventListener('resize', function () { ajustar(); pedir(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+  window.addEventListener('load', ajustar);
+  ajustar(); pintar();
 })();
