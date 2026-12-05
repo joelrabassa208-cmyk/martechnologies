@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://formsubmit.co; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo cargar las ventas de Mercado Libre en ContaGram sin tipearlas | MAR Technologies</title>
+<meta name="description" content="Qué datos de cada venta de Mercado Libre hay que pasar a ContaGram, dónde se pierden horas al cargarlas a mano y cómo automatizarlo sin perder el control.">
+<meta name="theme-color" content="#05070C">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="MAR Technologies">
+<meta property="og:title" content="Cómo cargar las ventas de Mercado Libre en ContaGram sin tipearlas | MAR Technologies">
+<meta property="og:description" content="Qué datos de cada venta de Mercado Libre hay que pasar a ContaGram, dónde se pierden horas al cargarlas a mano y cómo automatizarlo sin perder el control.">
+<link rel="canonical" href="https://martechnologies.ar/notas/cargar-ventas-mercado-libre-contagram/">
+<meta property="og:url" content="https://martechnologies.ar/notas/cargar-ventas-mercado-libre-contagram/">
+<meta property="og:image" content="https://martechnologies.ar/assets/og-mar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Dancing+Script:wght@500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261118b">
+<script src="../../assets/site.js?v=20261118" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Cómo cargar las ventas de Mercado Libre en ContaGram sin tipearlas","description":"Qué datos de cada venta de Mercado Libre hay que pasar a ContaGram, dónde se pierden horas al cargarlas a mano y cómo automatizarlo sin perder el control.","url":"https://martechnologies.ar/notas/cargar-ventas-mercado-libre-contagram/","mainEntityOfPage":"https://martechnologies.ar/notas/cargar-ventas-mercado-libre-contagram/","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"es-AR","image":"https://martechnologies.ar/assets/mar-ventas-ventas.jpg","author":{"@type":"Person","name":"Joel Rabassa"},"publisher":{"@type":"Organization","name":"MAR Technologies","url":"https://martechnologies.ar/","logo":"https://martechnologies.ar/assets/favicon.svg"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿MAR Ventas factura las ventas o las manda a ARCA?","acceptedAnswer":{"@type":"Answer","text":"No. MAR Ventas carga las ventas en ContaGram cuando vos aprobás el lote, pero nunca factura, envía a ARCA, cobra, borra ni manda mensajes a terceros."}},{"@type":"Question","name":"¿Dónde quedan mis contraseñas de Mercado Libre y ContaGram?","acceptedAnswer":{"@type":"Answer","text":"Las ponés vos en tu PC y MAR Technologies no las guarda. Los datos de tu negocio quedan en tu computadora."}},{"@type":"Question","name":"¿Sirve si además vendo por Tiendanube o Shopify?","acceptedAnswer":{"@type":"Answer","text":"Hoy MAR Ventas conecta con Mercado Libre y ContaGram. Tiendanube y Shopify están anunciadas como próximas conexiones."}},{"@type":"Question","name":"¿Se puede probar antes de pagar?","acceptedAnswer":{"@type":"Answer","text":"Sí. Hay 30 días de prueba gratis con todo incluido y sin tarjeta para empezar. El precio actualizado está en la página de MAR Ventas."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://martechnologies.ar/"},{"@type":"ListItem","position":2,"name":"Notas","item":"https://martechnologies.ar/notas/"},{"@type":"ListItem","position":3,"name":"Cómo cargar las ventas de Mercado Libre en ContaGram sin tipearlas","item":"https://martechnologies.ar/notas/cargar-ventas-mercado-libre-contagram/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="site" style="background: #05070C; color: #F4F7FB; font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.6; overflow: hidden">
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(5,7,12,0.72); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(198,207,220,0.10)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="../../" aria-label="MAR Technologies, inicio" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F4F7FB">
+<svg height="34" viewBox="0 0 158 72" aria-hidden="true" style="display: block; overflow: visible"><defs><linearGradient id="hls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FB"></stop><stop offset="0.55" stop-color="#C6CFDC"></stop><stop offset="1" stop-color="#8D99AB"></stop></linearGradient><linearGradient id="hla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FC4FF"></stop><stop offset="1" stop-color="#1F6BFF"></stop></linearGradient><linearGradient id="hlw" x1="0" x2="1"><stop offset="0" stop-color="#1F6BFF" stop-opacity="0"></stop><stop offset="0.35" stop-color="#3DA2FF"></stop><stop offset="0.6" stop-color="#3DD6F5"></stop><stop offset="1" stop-color="#1F6BFF" stop-opacity="0"></stop></linearGradient></defs><text x="0" y="54" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="url(#hls)">M</text><path d="M57 54L80 6L103 54H91L80 30L69 54Z" fill="url(#hla)"></path><text x="106" y="54" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="url(#hls)">R</text><path d="M0 63C34 52 62 72 96 59C116 51 138 54 158 62" fill="none" stroke="url(#hlw)" stroke-width="4" stroke-linecap="round"></path><path d="M14 68C44 60 70 74 102 64C122 58 140 60 152 65" fill="none" stroke="url(#hlw)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.34em; color: #AAB7CA">TECHNOLOGIES</span>
+</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+<nav id="site-nav" aria-label="Principal" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap">
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-software">Software <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="nav-dd-menu" id="dd-software">
+<a href="../../mar-ventas/">MAR Ventas<span>Mercado Libre + ContaGram</span></a>
+<a href="../../datalab/">DataLab<span>Análisis de datos con IA</span></a>
+<a href="../../manu/">MANU<span>Agente de IA para tu negocio</span></a>
+</div></div>
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-servicios">Servicios <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="nav-dd-menu" id="dd-servicios">
+<a href="../../servicios/">Desarrollo a medida<span>Software, apps, web y automatización</span></a>
+<a href="../../evaluacion-ia/">Evaluación de IA<span>Probamos tu asistente antes que tus clientes</span></a>
+<a href="../../seguridad/">Revisión de seguridad<span>Los puntos débiles de tu software · Nuevo</span></a>
+<a href="../../diagnostico/">Diagnóstico gratis<span>En 5 minutos, por dónde empezar</span></a>
+</div></div>
+<a href="../../ofertas/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Ofertas<span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(61,214,245,0.14); color: #9FE9FF; vertical-align: 2px">-50%</span></a>
+<a href="../../notas/" style="color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Notas</a>
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-nosotros">Nosotros <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="nav-dd-menu" id="dd-nosotros">
+<a href="../../historia/">Nuestra historia<span>Quiénes somos</span></a>
+<a href="../../como-trabajamos/">Cómo trabajamos<span>Etapas, plazos y forma de pago</span></a>
+<a href="../../proyectos/">Proyectos<span>Casos y desarrollos</span></a>
+<a href="../../alianzas/">Alianzas<span>Trabajemos juntos</span></a>
+</div></div>
+<a href="../../contacto/" style="background: linear-gradient(135deg,#4C8DFF,#3DD6F5); color: #05070C; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: 0 0 24px rgba(76,141,255,0.35)">Contacto</a>
+</nav>
+</div>
+</header>
+<main id="contenido" class="view" tabindex="-1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); padding-top: 56px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; border-top: 1px solid rgba(198,207,220,0.10)">
+<article style="flex: 999 1 560px; min-width: 0; max-width: 760px">
+<p style="margin: 0 0 20px; font-size: 15px; color: #8D99AB"><a href="../" style="color: #7FC4FF">Notas</a> / Mercado Libre</p>
+<h1 style="margin: 0 0 18px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em">Cómo cargar las ventas de Mercado Libre en ContaGram sin tipearlas</h1>
+<p style="margin: 0 0 28px; font-size: 15px; color: #8D99AB">Por Joel Rabassa · MAR Technologies · <time datetime="2026-12-04">4 de diciembre de 2026</time> · lectura de 4 minutos</p>
+<p style="margin: 0 0 28px; font-size: 20px; line-height: 1.6; color: #E3E9F2">Si vendés por Mercado Libre y llevás la gestión en ContaGram, cada venta se carga dos veces: una la registra Mercado Libre y la otra la pasás vos, a mano. Esta guía muestra qué datos hay que pasar, dónde se pierde el tiempo y cómo dejar de tipearlos sin soltar el control.</p>
+<nav aria-label="En esta nota" style="background: #0C111A; border: 1px solid rgba(198,207,220,0.14); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #3DD6F5">EN ESTA NOTA</p>
+<a href="#datos" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">1. Qué datos de cada venta hay que pasar</a><a href="#horas" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">2. Dónde se van las horas cuando se carga a mano</a><a href="#automatizar" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">3. Cómo automatizarlo sin perder el control</a><a href="#preguntas" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">4. Preguntas frecuentes</a>
+</nav>
+<h2 id="datos" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">1. Qué datos de cada venta hay que pasar</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Para que tu gestión quede al día, de cada venta de Mercado Libre hacen falta cuatro datos:</p>
+<ul style="margin: 0 0 20px; padding-left: 22px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">El producto</strong>, tal como figura en tu gestión y no como dice el título de la publicación.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">La cantidad</strong> de unidades.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">El precio</strong> al que se vendió en Mercado Libre.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">El depósito</strong> del que sale la mercadería.</li>
+</ul>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Parecen pocos, pero hay que repetirlos en cada orden, todos los días.</p>
+<h2 id="horas" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">2. Dónde se van las horas cuando se carga a mano</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">El tiempo no se va en tipear cuatro datos. Se va en todo lo que rodea a esa carga:</p>
+<ul style="margin: 0 0 20px; padding-left: 22px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Ir y venir entre dos pantallas.</strong> Abrís la orden en Mercado Libre, copiás, cambiás a la gestión, pegás, y volvés por la siguiente.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Encontrar el producto correcto.</strong> El título de la publicación casi nunca coincide con el nombre del artículo en tu gestión, y hay que buscarlo cada vez.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Corregir errores.</strong> Una cantidad mal tipeada o una venta salteada aparece después, cuando el stock no cierra.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Dejarlo para el final del día.</strong> Como es una tarea pesada, se acumula, y mientras tanto la gestión muestra un stock que ya no es real.</li>
+</ul>
+<h2 id="automatizar" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">3. Cómo automatizarlo sin perder el control</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Automatizar no tiene que significar que un programa toque tu gestión sin que te enteres. Antes de elegir cualquier herramienta, fijate que cumpla tres condiciones:</p>
+<ol style="margin: 0 0 20px; padding-left: 24px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Que te muestre antes de guardar.</strong> Tenés que ver el lote completo de ventas y poder corregirlo.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Que no haga nada más de lo que le pedís.</strong> Cargar ventas es una cosa; facturar o enviar información a ARCA es otra, y esa decisión es tuya.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Que tus claves queden con vos.</strong> Las contraseñas de Mercado Libre y de la gestión no deberían quedar guardadas en manos de un tercero.</li>
+</ol>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Así trabaja <a href="../../mar-ventas/" style="color: #7FC4FF">MAR Ventas</a>: lee las órdenes del día en Mercado Libre, arma el lote con producto, cantidad, precio y depósito, y te lo muestra. Recién cuando lo aprobás, lo guarda en ContaGram.</p>
+<figure style="margin: 32px 0; text-align: center">
+<img src="../../assets/mar-ventas-ventas.jpg" alt="Lote de ventas de Mercado Libre listo para guardar en ContaGram" width="600" height="1298" loading="lazy" decoding="async" style="width: min(100%, 300px); height: auto; border-radius: 18px; border: 1px solid rgba(198,207,220,0.16)">
+<figcaption style="margin-top: 12px; font-size: 14px; color: #8D99AB">El lote de ventas del día en MAR Ventas, listo para revisar. Imagen con datos de ejemplo.</figcaption>
+</figure>
+<h2 id="preguntas" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">4. Preguntas frecuentes</h2>
+<div style="border-bottom: 1px solid rgba(198,207,220,0.14)"><details style="border-top: 1px solid rgba(198,207,220,0.14); padding: 16px 0"><summary style="font-size: 18px; font-weight: 500; color: #F4F7FB; cursor: pointer; min-height: 32px">¿MAR Ventas factura las ventas o las manda a ARCA?</summary><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #AAB7CA">No. MAR Ventas carga las ventas en ContaGram cuando vos aprobás el lote, pero nunca factura, envía a ARCA, cobra, borra ni manda mensajes a terceros.</p></details><details style="border-top: 1px solid rgba(198,207,220,0.14); padding: 16px 0"><summary style="font-size: 18px; font-weight: 500; color: #F4F7FB; cursor: pointer; min-height: 32px">¿Dónde quedan mis contraseñas de Mercado Libre y ContaGram?</summary><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #AAB7CA">Las ponés vos en tu PC y MAR Technologies no las guarda. Los datos de tu negocio quedan en tu computadora.</p></details><details style="border-top: 1px solid rgba(198,207,220,0.14); padding: 16px 0"><summary style="font-size: 18px; font-weight: 500; color: #F4F7FB; cursor: pointer; min-height: 32px">¿Sirve si además vendo por Tiendanube o Shopify?</summary><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #AAB7CA">Hoy MAR Ventas conecta con Mercado Libre y ContaGram. Tiendanube y Shopify están anunciadas como próximas conexiones.</p></details><details style="border-top: 1px solid rgba(198,207,220,0.14); padding: 16px 0"><summary style="font-size: 18px; font-weight: 500; color: #F4F7FB; cursor: pointer; min-height: 32px">¿Se puede probar antes de pagar?</summary><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #AAB7CA">Sí. Hay 30 días de prueba gratis con todo incluido y sin tarjeta para empezar. El precio actualizado está en la página de MAR Ventas.</p></details></div>
+</article>
+<aside style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 18px; align-self: flex-start">
+<div style="background: #0C111A; border: 1px solid rgba(76,141,255,0.55); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #3DD6F5">LO RESUELVE</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">MAR Ventas</h2>
+<p style="margin: 0; font-size: 16px; color: #AAB7CA">Carga tus ventas de Mercado Libre en ContaGram, controla precios y rentabilidad y te arma el resumen del día.</p>
+<a href="../../mar-ventas/" style="margin-top: 6px; background: linear-gradient(135deg,#4C8DFF,#3DD6F5); color: #05070C; text-decoration: none; font-weight: 600; font-size: 16px; padding: 12px 20px; border-radius: 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">Probalo 30 días gratis</a>
+</div>
+<a href="../" style="color: #AAB7CA; text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px">← Todas las notas</a>
+</aside>
+</div>
+</main>
+
+<footer style="border-top: 1px solid rgba(198,207,220,0.10)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 48px) 32px">
+<div style="margin: 0 0 36px; opacity: 0.55; max-width: 560px"><svg viewBox="0 0 158 72" aria-hidden="true" style="display: block; overflow: visible; width: 100%"><defs><linearGradient id="fls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FB"></stop><stop offset="0.55" stop-color="#C6CFDC"></stop><stop offset="1" stop-color="#8D99AB"></stop></linearGradient><linearGradient id="fla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FC4FF"></stop><stop offset="1" stop-color="#1F6BFF"></stop></linearGradient><linearGradient id="flw" x1="0" x2="1"><stop offset="0" stop-color="#1F6BFF" stop-opacity="0"></stop><stop offset="0.35" stop-color="#3DA2FF"></stop><stop offset="0.6" stop-color="#3DD6F5"></stop><stop offset="1" stop-color="#1F6BFF" stop-opacity="0"></stop></linearGradient></defs><text x="0" y="54" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="url(#fls)">M</text><path d="M57 54L80 6L103 54H91L80 30L69 54Z" fill="url(#fla)"></path><text x="106" y="54" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="url(#fls)">R</text><path d="M0 63C34 52 62 72 96 59C116 51 138 54 158 62" fill="none" stroke="url(#flw)" stroke-width="4" stroke-linecap="round"></path><path d="M14 68C44 60 70 74 102 64C122 58 140 60 152 65" fill="none" stroke="url(#flw)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"></path></svg><p style="margin: 10px 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(12px, 1.6vw, 20px); letter-spacing: 0.6em; color: #AAB7CA">TECHNOLOGIES</p></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; font-size: 14px; color: #AAB7CA">
+<span>MAR Technologies · La creatividad nos inspira. La tecnología nos impulsa.</span>
+<nav aria-label="Pie" style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="../../historia/" style="color: #AAB7CA">Nuestra historia</a>
+<a href="../../servicios/" style="color: #AAB7CA">Servicios</a>
+<a href="../../ofertas/" style="color: #AAB7CA">Ofertas</a>
+<a href="../../diagnostico/" style="color: #AAB7CA">Diagnóstico</a>
+<a href="../../proyectos/" style="color: #AAB7CA">Proyectos</a>
+<a href="../../manu/" style="color: #AAB7CA">MANU</a>
+<a href="../../mar-ventas/" style="color: #AAB7CA">MAR Ventas</a>
+<a href="../../datalab/" style="color: #AAB7CA">DataLab</a>
+<a href="../../evaluacion-ia/" style="color: #AAB7CA">Evaluación de IA</a>
+<a href="../../notas/" style="color: #AAB7CA">Notas</a>
+<a href="../../privacidad/" style="color: #AAB7CA">Privacidad</a>
+<a href="../../terminos/" style="color: #AAB7CA">Términos</a>
+<a href="../../cookies/" style="color: #AAB7CA">Cookies</a>
+<a href="../../acceso/" style="color: #7D8BA1">Acceso</a>
+</nav>
+<span>© 2026 MAR Technologies</span>
+</div>
+</div>
+</footer>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2853b05af1b8486b90a9856833fff291"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
