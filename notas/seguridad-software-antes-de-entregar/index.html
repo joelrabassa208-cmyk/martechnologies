@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://formsubmit.co; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué revisar en la seguridad de tu software antes de entregarlo a un cliente | MAR Technologies</title>
+<meta name="description" content="Cinco revisiones de seguridad para hacer antes de entregar un software: claves fuera del código, datos del usuario, permisos, piezas viejas y copias.">
+<meta name="theme-color" content="#05070C">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="MAR Technologies">
+<meta property="og:title" content="Qué revisar en la seguridad de tu software antes de entregarlo a un cliente | MAR Technologies">
+<meta property="og:description" content="Cinco revisiones de seguridad para hacer antes de entregar un software: claves fuera del código, datos del usuario, permisos, piezas viejas y copias.">
+<link rel="canonical" href="https://martechnologies.ar/notas/seguridad-software-antes-de-entregar/">
+<meta property="og:url" content="https://martechnologies.ar/notas/seguridad-software-antes-de-entregar/">
+<meta property="og:image" content="https://martechnologies.ar/assets/og-mar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Dancing+Script:wght@500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261118b">
+<script src="../../assets/site.js?v=20261118" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Qué revisar en la seguridad de tu software antes de entregarlo a un cliente","description":"Cinco revisiones de seguridad para hacer antes de entregar un software: claves fuera del código, datos del usuario, permisos, piezas viejas y copias.","url":"https://martechnologies.ar/notas/seguridad-software-antes-de-entregar/","mainEntityOfPage":"https://martechnologies.ar/notas/seguridad-software-antes-de-entregar/","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"es-AR","image":"https://martechnologies.ar/assets/og-mar.jpg","author":{"@type":"Person","name":"Joel Rabassa"},"publisher":{"@type":"Organization","name":"MAR Technologies","url":"https://martechnologies.ar/","logo":"https://martechnologies.ar/assets/favicon.svg"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué diferencia hay entre revisar el código y hacer una prueba de ataque?","acceptedAnswer":{"@type":"Answer","text":"Revisar el código es leer el programa buscando fallas, sin ejecutarlo ni cambiar nada. Una prueba de ataque es intentar entrar al sistema en funcionamiento, como lo haría un atacante. Son complementarias: la revisión encuentra el origen del problema y la prueba confirma si se puede aprovechar."}},{"@type":"Question","name":"¿Hay que darle las contraseñas o la base de datos a quien revisa?","acceptedAnswer":{"@type":"Answer","text":"No. Para revisar el código no hacen falta ni tus datos ni tus contraseñas. Si durante la revisión aparece una clave escrita en el código, lo correcto es avisarte para que la cambies."}},{"@type":"Question","name":"¿Cada cuánto conviene revisar un software?","acceptedAnswer":{"@type":"Answer","text":"Antes de la primera entrega y cada vez que el software cambia. Una función nueva puede traer una falla que antes no estaba."}},{"@type":"Question","name":"¿Con un antivirus alcanza?","acceptedAnswer":{"@type":"Answer","text":"No. El antivirus protege la computadora donde corre el programa. Las fallas de esta lista están dentro del propio software y un antivirus no las detecta."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://martechnologies.ar/"},{"@type":"ListItem","position":2,"name":"Notas","item":"https://martechnologies.ar/notas/"},{"@type":"ListItem","position":3,"name":"Qué revisar en la seguridad de tu software antes de entregarlo a un cliente","item":"https://martechnologies.ar/notas/seguridad-software-antes-de-entregar/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="site" style="background: #05070C; color: #F4F7FB; font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.6; overflow: hidden">
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(5,7,12,0.72); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(198,207,220,0.10)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="../../" aria-label="MAR Technologies, inicio" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F4F7FB">
+<svg height="34" viewBox="0 0 158 72" aria-hidden="true" style="display: block; overflow: visible"><defs><linearGradient id="hls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FB"></stop><stop offset="0.55" stop-color="#C6CFDC"></stop><stop offset="1" stop-color="#8D99AB"></stop></linearGradient><linearGradient id="hla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FC4FF"></stop><stop offset="1" stop-color="#1F6BFF"></stop></linearGradient><linearGradient id="hlw" x1="0" x2="1"><stop offset="0" stop-color="#1F6BFF" stop-opacity="0"></stop><stop offset="0.35" stop-color="#3DA2FF"></stop><stop offset="0.6" stop-color="#3DD6F5"></stop><stop offset="1" stop-color="#1F6BFF" stop-opacity="0"></stop></linearGradient></defs><text x="0" y="54" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="url(#hls)">M</text><path d="M57 54L80 6L103 54H91L80 30L69 54Z" fill="url(#hla)"></path><text x="106" y="54" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="url(#hls)">R</text><path d="M0 63C34 52 62 72 96 59C116 51 138 54 158 62" fill="none" stroke="url(#hlw)" stroke-width="4" stroke-linecap="round"></path><path d="M14 68C44 60 70 74 102 64C122 58 140 60 152 65" fill="none" stroke="url(#hlw)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: 0.34em; color: #AAB7CA">TECHNOLOGIES</span>
+</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"></path></svg></button>
+<nav id="site-nav" aria-label="Principal" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap">
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-software">Software <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="nav-dd-menu" id="dd-software">
+<a href="../../mar-ventas/">MAR Ventas<span>Mercado Libre + ContaGram</span></a>
+<a href="../../datalab/">DataLab<span>Análisis de datos con IA</span></a>
+<a href="../../manu/">MANU<span>Agente de IA para tu negocio</span></a>
+</div></div>
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-servicios">Servicios <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="nav-dd-menu" id="dd-servicios">
+<a href="../../servicios/">Desarrollo a medida<span>Software, apps, web y automatización</span></a>
+<a href="../../evaluacion-ia/">Evaluación de IA<span>Probamos tu asistente antes que tus clientes</span></a>
+<a href="../../seguridad/">Revisión de seguridad<span>Los puntos débiles de tu software · Nuevo</span></a>
+<a href="../../diagnostico/">Diagnóstico gratis<span>En 5 minutos, por dónde empezar</span></a>
+</div></div>
+<a href="../../ofertas/" style="position: relative; color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Ofertas<span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(61,214,245,0.14); color: #9FE9FF; vertical-align: 2px">-50%</span></a>
+<a href="../../notas/" style="color: #C6CFDC; text-decoration: none; font-size: 15px; padding: 10px 0">Notas</a>
+<div class="nav-dd"><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-nosotros">Nosotros <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div class="nav-dd-menu" id="dd-nosotros">
+<a href="../../historia/">Nuestra historia<span>Quiénes somos</span></a>
+<a href="../../como-trabajamos/">Cómo trabajamos<span>Etapas, plazos y forma de pago</span></a>
+<a href="../../proyectos/">Proyectos<span>Casos y desarrollos</span></a>
+<a href="../../alianzas/">Alianzas<span>Trabajemos juntos</span></a>
+</div></div>
+<a href="../../contacto/" style="background: linear-gradient(135deg,#4C8DFF,#3DD6F5); color: #05070C; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; box-shadow: 0 0 24px rgba(76,141,255,0.35)">Contacto</a>
+</nav>
+</div>
+</header>
+<main id="contenido" class="view" tabindex="-1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); padding-top: 56px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; border-top: 1px solid rgba(198,207,220,0.10)">
+<article style="flex: 999 1 560px; min-width: 0; max-width: 760px">
+<p style="margin: 0 0 20px; font-size: 15px; color: #8D99AB"><a href="../" style="color: #7FC4FF">Notas</a> / Seguridad</p>
+<h1 style="margin: 0 0 18px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em">Qué revisar en la seguridad de tu software antes de entregarlo a un cliente</h1>
+<p style="margin: 0 0 28px; font-size: 15px; color: #8D99AB">Por Joel Rabassa · MAR Technologies · <time datetime="2026-12-06">6 de diciembre de 2026</time> · lectura de 5 minutos</p>
+<p style="margin: 0 0 28px; font-size: 20px; line-height: 1.6; color: #E3E9F2">La mayoría de los ataques a pymes no usan nada sofisticado: entran por una contraseña guardada en el código, un formulario sin control o un permiso de más. Estas son las cinco revisiones que conviene hacer antes de entregar un sistema, o de recibirlo si lo encargaste.</p>
+<nav aria-label="En esta nota" style="background: #0C111A; border: 1px solid rgba(198,207,220,0.14); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #3DD6F5">EN ESTA NOTA</p>
+<a href="#claves" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">1. Claves y contraseñas fuera del código</a><a href="#datos" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">2. Lo que escribe el usuario</a><a href="#permisos" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">3. Permisos en cada pantalla</a><a href="#piezas" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">4. Piezas viejas y cifrado</a><a href="#copias" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">5. Copias que se puedan restaurar</a><a href="#prueba" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">La prueba de diez minutos</a><a href="#preguntas" style="color: #7FC4FF; text-decoration: none; font-size: 17px; min-height: 32px; display: inline-flex; align-items: center">Preguntas frecuentes</a>
+</nav>
+<h2 id="claves" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">1. Claves y contraseñas fuera del código</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Es la falla más común y la más fácil de aprovechar. Si la clave de la base de datos o el token del medio de pago están escritos dentro del programa, cualquiera que consiga una copia del código entra.</p>
+<ul style="margin: 0 0 20px; padding-left: 22px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Qué buscar:</strong> contraseñas, tokens y claves de servicios escritos en los archivos del programa o en archivos de configuración que se suben junto con el código.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Cómo se arregla:</strong> las claves van en la configuración del servidor (variables de entorno o un gestor de secretos), nunca en el código.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">El detalle que se olvida:</strong> si una clave estuvo alguna vez en el código, borrarla no alcanza, porque queda guardada en el historial. Hay que cambiarla por una nueva.</li>
+</ul>
+<h2 id="datos" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">2. Lo que escribe el usuario</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Todo lo que llega desde afuera (un formulario, un buscador, una dirección web) hay que tratarlo como sospechoso. Cuando el programa arma una consulta a la base de datos pegando directamente el texto que escribió el usuario, alguien que escriba el texto justo puede llevarse la lista de clientes. Esa falla se llama inyección.</p>
+<ul style="margin: 0 0 20px; padding-left: 22px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Qué buscar:</strong> consultas armadas uniendo texto con datos del usuario.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Cómo se arregla:</strong> con consultas con parámetros, donde el dato viaja separado de la consulta, y validando cada dato en el servidor y no solo en la pantalla.</li>
+</ul>
+<h2 id="permisos" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">3. Permisos en cada pantalla</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Esconder un botón no es proteger una función. Si la pantalla de administración solo está oculta en el menú, alcanza con conocer su dirección para entrar.</p>
+<ul style="margin: 0 0 20px; padding-left: 22px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Qué buscar:</strong> páginas o acciones que no verifican quién sos, o que le dejan hacer a un empleado lo que solo debería hacer el dueño.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Cómo se arregla:</strong> el servidor comprueba el permiso en cada pedido, sin confiar en lo que muestra u oculta la pantalla.</li>
+</ul>
+<h2 id="piezas" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">4. Piezas viejas y cifrado</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Casi ningún software se escribe desde cero: usa librerías hechas por otros. Cuando a una de esas librerías se le descubre una falla, la falla también pasa a ser tuya hasta que la actualices.</p>
+<ul style="margin: 0 0 20px; padding-left: 22px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Librerías:</strong> revisar si hay versiones con fallas conocidas. Hay herramientas gratuitas que lo hacen solas, como <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em; color: #9FE3F5">npm audit</span> para JavaScript o <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em; color: #9FE3F5">pip-audit</span> para Python.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Contraseñas de los usuarios:</strong> nunca guardadas tal cual. Se guardan transformadas con un algoritmo pensado para eso, de modo que ni quien administra el sistema pueda leerlas.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Conexión:</strong> todo el sistema por HTTPS, sin páginas que queden afuera.</li>
+</ul>
+<h2 id="copias" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">5. Copias que se puedan restaurar</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Una copia de seguridad que nunca se probó es una suposición. El día que haga falta, lo que importa es poder volver a levantar el sistema con esos datos.</p>
+<ul style="margin: 0 0 20px; padding-left: 22px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Qué buscar:</strong> que las copias se hagan solas, que se guarden en un lugar distinto del servidor y que alguien las haya restaurado al menos una vez.</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC"><strong style="color: #F4F7FB">Y de paso:</strong> que el sistema registre quién entró y qué hizo, sin guardar contraseñas ni datos sensibles en ese registro.</li>
+</ul>
+<h2 id="prueba" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">La prueba de diez minutos</h2>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Si no programás y te están por entregar un sistema, estas cuatro preguntas ya dicen mucho. Hacéselas a quien lo desarrolló:</p>
+<ol style="margin: 0 0 20px; padding-left: 24px">
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC">¿Dónde están guardadas las claves del sistema?</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC">Si entro con un usuario común y escribo la dirección del panel de administración, ¿qué pasa?</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC">¿Cuándo fue la última vez que se actualizaron las librerías?</li>
+<li style="margin: 0 0 10px; font-size: 18px; line-height: 1.65; color: #C6CFDC">¿Cuándo se restauró una copia de seguridad por última vez?</li>
+</ol>
+<p style="margin: 0 0 20px; font-size: 18px; line-height: 1.7; color: #C6CFDC">Una respuesta clara a las cuatro es buena señal. Un «después lo vemos» es motivo para pedir una revisión antes de poner datos de clientes ahí adentro.</p>
+<h2 id="preguntas" style="margin: 44px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; scroll-margin-top: 96px">Preguntas frecuentes</h2>
+<div style="border-bottom: 1px solid rgba(198,207,220,0.14)"><details style="border-top: 1px solid rgba(198,207,220,0.14); padding: 16px 0"><summary style="font-size: 18px; font-weight: 500; color: #F4F7FB; cursor: pointer; min-height: 32px">¿Qué diferencia hay entre revisar el código y hacer una prueba de ataque?</summary><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #AAB7CA">Revisar el código es leer el programa buscando fallas, sin ejecutarlo ni cambiar nada. Una prueba de ataque es intentar entrar al sistema en funcionamiento, como lo haría un atacante. Son complementarias: la revisión encuentra el origen del problema y la prueba confirma si se puede aprovechar.</p></details><details style="border-top: 1px solid rgba(198,207,220,0.14); padding: 16px 0"><summary style="font-size: 18px; font-weight: 500; color: #F4F7FB; cursor: pointer; min-height: 32px">¿Hay que darle las contraseñas o la base de datos a quien revisa?</summary><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #AAB7CA">No. Para revisar el código no hacen falta ni tus datos ni tus contraseñas. Si durante la revisión aparece una clave escrita en el código, lo correcto es avisarte para que la cambies.</p></details><details style="border-top: 1px solid rgba(198,207,220,0.14); padding: 16px 0"><summary style="font-size: 18px; font-weight: 500; color: #F4F7FB; cursor: pointer; min-height: 32px">¿Cada cuánto conviene revisar un software?</summary><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #AAB7CA">Antes de la primera entrega y cada vez que el software cambia. Una función nueva puede traer una falla que antes no estaba.</p></details><details style="border-top: 1px solid rgba(198,207,220,0.14); padding: 16px 0"><summary style="font-size: 18px; font-weight: 500; color: #F4F7FB; cursor: pointer; min-height: 32px">¿Con un antivirus alcanza?</summary><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #AAB7CA">No. El antivirus protege la computadora donde corre el programa. Las fallas de esta lista están dentro del propio software y un antivirus no las detecta.</p></details></div>
+</article>
+<aside style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 18px; align-self: flex-start">
+<div style="background: #0C111A; border: 1px solid rgba(76,141,255,0.55); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #3DD6F5">LO RESUELVE</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Revisión de seguridad</h2>
+<p style="margin: 0; font-size: 16px; color: #AAB7CA">Revisamos el código de tu sistema, te explicamos cada riesgo en criollo y te damos el arreglo. Siempre con tu autorización por escrito.</p>
+<a href="../../seguridad/" style="margin-top: 6px; background: linear-gradient(135deg,#4C8DFF,#3DD6F5); color: #05070C; text-decoration: none; font-weight: 600; font-size: 16px; padding: 12px 20px; border-radius: 12px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">Ver cómo funciona</a>
+</div>
+<a href="../" style="color: #AAB7CA; text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px">← Todas las notas</a>
+</aside>
+</div>
+</main>
+
+<footer style="border-top: 1px solid rgba(198,207,220,0.10)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 48px) 32px">
+<div style="margin: 0 0 36px; opacity: 0.55; max-width: 560px"><svg viewBox="0 0 158 72" aria-hidden="true" style="display: block; overflow: visible; width: 100%"><defs><linearGradient id="fls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FB"></stop><stop offset="0.55" stop-color="#C6CFDC"></stop><stop offset="1" stop-color="#8D99AB"></stop></linearGradient><linearGradient id="fla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FC4FF"></stop><stop offset="1" stop-color="#1F6BFF"></stop></linearGradient><linearGradient id="flw" x1="0" x2="1"><stop offset="0" stop-color="#1F6BFF" stop-opacity="0"></stop><stop offset="0.35" stop-color="#3DA2FF"></stop><stop offset="0.6" stop-color="#3DD6F5"></stop><stop offset="1" stop-color="#1F6BFF" stop-opacity="0"></stop></linearGradient></defs><text x="0" y="54" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="url(#fls)">M</text><path d="M57 54L80 6L103 54H91L80 30L69 54Z" fill="url(#fla)"></path><text x="106" y="54" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="62" fill="url(#fls)">R</text><path d="M0 63C34 52 62 72 96 59C116 51 138 54 158 62" fill="none" stroke="url(#flw)" stroke-width="4" stroke-linecap="round"></path><path d="M14 68C44 60 70 74 102 64C122 58 140 60 152 65" fill="none" stroke="url(#flw)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"></path></svg><p style="margin: 10px 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(12px, 1.6vw, 20px); letter-spacing: 0.6em; color: #AAB7CA">TECHNOLOGIES</p></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; font-size: 14px; color: #AAB7CA">
+<span>MAR Technologies · La creatividad nos inspira. La tecnología nos impulsa.</span>
+<nav aria-label="Pie" style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="../../historia/" style="color: #AAB7CA">Nuestra historia</a>
+<a href="../../servicios/" style="color: #AAB7CA">Servicios</a>
+<a href="../../ofertas/" style="color: #AAB7CA">Ofertas</a>
+<a href="../../diagnostico/" style="color: #AAB7CA">Diagnóstico</a>
+<a href="../../proyectos/" style="color: #AAB7CA">Proyectos</a>
+<a href="../../manu/" style="color: #AAB7CA">MANU</a>
+<a href="../../mar-ventas/" style="color: #AAB7CA">MAR Ventas</a>
+<a href="../../datalab/" style="color: #AAB7CA">DataLab</a>
+<a href="../../evaluacion-ia/" style="color: #AAB7CA">Evaluación de IA</a>
+<a href="../../notas/" style="color: #AAB7CA">Notas</a>
+<a href="../../notas/" style="color: #AAB7CA">Notas</a>
+<a href="../../privacidad/" style="color: #AAB7CA">Privacidad</a>
+<a href="../../terminos/" style="color: #AAB7CA">Términos</a>
+<a href="../../cookies/" style="color: #AAB7CA">Cookies</a>
+<a href="../../acceso/" style="color: #7D8BA1">Acceso</a>
+</nav>
+<span>© 2026 MAR Technologies</span>
+</div>
+</div>
+</footer>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2853b05af1b8486b90a9856833fff291"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
