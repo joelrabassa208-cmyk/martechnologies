@@ -100,6 +100,9 @@
       'a-medida': 'un proyecto a medida'
     };
     var oferta = OFERTAS[params.get('oferta')];
+    var RADIO = { 'sitio-web': 'Sitio web', 'asistente-whatsapp': 'Asistente de WhatsApp', 'cotizador': 'Cotizador' };
+    var rv = RADIO[params.get('oferta')];
+    if (rv) { var rr = form.querySelector('input[name="interes"][value="' + rv + '"]'); if (rr) rr.checked = true; }
     if (oferta) {
       var msg = form.elements.mensaje;
       if (msg && !msg.value) msg.value = 'Hola, me interesa la oferta de lanzamiento: ' + oferta + '. ';
