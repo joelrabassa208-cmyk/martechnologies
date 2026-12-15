@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo de pedidos por WhatsApp · Distribuidora Ferraro</title>
+<meta name="claude:search" content="Demo de un asistente que toma pedidos por WhatsApp para una distribuidora de bebidas. Un celular con un chat estilo WhatsApp reproduce conversaciones de ejemplo y, al lado, se arma el pedido listo para el reparto. Tres ejemplos: un kiosco, una consulta por pallet y un bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#a3121c,#3b0a0e);--ink:#fff;--soft:light-dark(#ffd9d6,#f0b9b4);--card:light-dark(#fff,#1d1415);--cink:light-dark(#1b1b1b,#f4eeee);--muted:light-dark(#6b6b6b,#b9adad);--line:light-dark(#ececec,#3a2c2d);--accent:#1fa855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 32px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;margin:0 0 10px}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 22px;font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button,.ctl button{font:inherit;font-weight:600;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.tabs button{background:rgba(255,255,255,.14);color:#fff}
+.tabs button[aria-pressed=true]{background:#fff;color:#a3121c}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.phone{background:#111;border-radius:34px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.screen{border-radius:26px;overflow:hidden;background:#efe7dd;display:flex;flex-direction:column;height:min(640px,68svh)}
+.bar{background:#0b5c4f;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:38px;height:38px;border-radius:50%;background:#d8121e;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.bar b{display:block;font-size:16px;line-height:1.2}
+.bar small{color:#cfe9e3;font-size:13px}
+.chat{flex:1;overflow-y:auto;padding:14px 10px 18px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background-color:#efe7dd;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.day{align-self:center;background:#fff;color:#555;font-size:13px;border-radius:8px;padding:3px 10px;margin-bottom:6px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg{max-width:84%;padding:7px 10px 5px;border-radius:10px;font-size:15px;line-height:1.38;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;animation:pop .25s ease-out}
+.msg.c{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
+.msg.a{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.msg .t{display:block;text-align:right;font-size:12px;color:#777;margin-top:2px}
+.msg .who{display:block;font-size:12px;font-weight:600;color:#0b7a5c;margin-bottom:1px}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.input{background:#f0f0f0;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.input span{flex:1;background:#fff;border-radius:20px;padding:8px 14px;color:#999;font-size:15px}
+.input em{width:38px;height:38px;border-radius:50%;background:#0b5c4f;flex:none}
+.ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctl .p{background:#fff;color:#a3121c}
+.ctl .s{background:rgba(255,255,255,.14);color:#fff}
+.order{background:var(--card);color:var(--cink);border-radius:18px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.order h2{margin:0 0 2px;font-size:22px;line-height:1.15}
+.order .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-radius:999px;padding:5px 12px;background:light-dark(#f3f3f3,#2c2223);color:var(--muted);margin-bottom:16px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.st.ok{background:light-dark(#e3f6ea,#123323);color:light-dark(#137a3a,#6fdc98)}
+.st.vend{background:light-dark(#fff1dc,#3a2a10);color:light-dark(#9a5a00,#ffc067)}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;margin:0 0 16px}
+dt{color:var(--muted);font-size:14px}
+dd{margin:0;font-weight:500}
+.items{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline;animation:pop .3s ease-out}
+.row .q{font-weight:800;font-size:18px}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row .m{font-weight:600;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;font-size:15px;color:var(--muted)}
+.tot b{font-size:30px;color:var(--cink);font-weight:800}
+.empty{color:var(--muted);font-size:15px;padding:14px 0}
+.why{margin-top:22px;display:grid;gap:10px}
+.why p{margin:0;color:var(--soft);font-size:15px;padding-left:14px;border-left:3px solid rgba(255,255,255,.35)}
+.why b{color:#fff}
+footer{max-width:1040px;margin:0 auto;padding:6px 16px 30px;color:var(--soft);font-size:14px}
+footer a{color:#fff;font-weight:600}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.phone{border-radius:28px;padding:7px}.screen{border-radius:22px;height:62svh}main{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pedidos por WhatsApp, a cualquier hora</h1>
+  <p class="lead">Así atendería el asistente a sus clientes: confirma productos, sabores y precios de su lista, y deja el pedido listo para armar el reparto.</p>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Ejemplos"></div>
+
+  <div class="stage">
+    <div>
+      <div class="phone">
+        <div class="screen">
+          <div class="bar"><div class="av" aria-hidden="true">F</div><div><b>Distribuidora Ferraro</b><small id="state">en línea</small></div></div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="input" aria-hidden="true"><span>Mensaje</span><em></em></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <button class="s" id="again">Repetir</button>
+        <button class="p" id="next">Siguiente ejemplo</button>
+      </div>
+    </div>
+
+    <section class="order" aria-live="polite">
+      <h2 id="otitle">Pedido para el reparto</h2>
+      <p class="sub">Se arma solo mientras el cliente escribe.</p>
+      <span class="st" id="ost">Esperando pedido</span>
+      <dl>
+        <dt>Cliente</dt><dd id="ocli">—</dd>
+        <dt>Dirección</dt><dd id="odir">—</dd>
+        <dt>Entrega</dt><dd id="odia">—</dd>
+      </dl>
+      <div class="items" id="oitems"><div class="empty">Todavía no hay productos.</div></div>
+      <div class="tot" id="otot"><span>Total</span><b>$0</b></div>
+    </section>
+  </div>
+
+  <div class="why">
+    <p><b>Precios de su lista de diciembre 2026.</b> El asistente solo usa los productos, sabores y precios por bulto que ustedes cargan.</p>
+    <p><b>Lo que no corresponde, lo pasa a una persona.</b> Por ejemplo, los precios por pallet van a un vendedor.</p>
+    <p><b>El pedido queda listo para el reparto.</b> Cliente, dirección, productos, total y día de entrega, sin pasarlo a mano.</p>
+  </div>
+</main>
+<footer>Conversaciones de ejemplo: los clientes y direcciones son inventados. Demo preparada por MAR Technologies · <a href="https://martechnologies.ar">martechnologies.ar</a></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('es-AR');
+const S=[
+ {tab:'Kiosco',cli:'Kiosco Don Tito',time:'8:12',steps:[
+  {c:'Hola! mandame 2 de Coca 2.25 y 3 de latas Sprite'},
+  {a:'¡Hola! Te confirmo el pedido:\n• 2 bultos Coca 2.25 L x8 a $30.000 = $60.000\n• 3 bultos Lata Sprite 354 ml x6 a $7.200 = $21.600\nTotal: $81.600\n¿A qué dirección y para qué día te lo llevamos?',
+   add:[[2,'Coca 2.25 L x8','$30.000 el bulto',60000],[3,'Lata Sprite 354 ml x6','$7.200 el bulto',21600]],st:['Falta dirección y día','']},
+  {c:'Av. Maipú 2150, Olivos. El jueves si puede ser',dir:'Av. Maipú 2150, Olivos',dia:'Jueves'},
+  {a:'Listo, queda para el jueves en Av. Maipú 2150, Olivos. Total $81.600. ¡Gracias por el pedido!',st:['Listo para el reparto','ok']}
+ ]},
+ {tab:'Consulta por pallet',cli:'Almacén Los Pinos',time:'21:47',steps:[
+  {c:'Buenas, cuánto me sale el pallet de Coca 2.25?'},
+  {a:'¡Hola! Los precios por pallet los maneja un vendedor. Ya le paso tu consulta y te escribe por este mismo chat.\nComo referencia, por bulto la Coca 2.25 L x8 está $30.000.',
+   note:['Consulta','Pallet de Coca 2.25 L'],st:['Pasa a un vendedor','vend']},
+  {c:'dale, gracias'},
+  {a:'¡De nada! Ya quedó el aviso para el vendedor.'}
+ ]},
+ {tab:'Bar',cli:'Bar La Esquina',time:'23:05',steps:[
+  {c:'Hola, qué gustos de Powerade tienen?'},
+  {a:'¡Hola! Powerade viene en Frutos rojos, Azul y Manzana:\n• 500 ml x6 a $6.500\n• 995 ml x6 a $9.500\n• 1,5 L x4 a $8.500'},
+  {c:'2 de 500 azul y 1 de frutos rojos. Y una de Coca Zero 2.25'},
+  {a:'La Coca Zero no viene en 2.25. La tenemos en 2,5 L x6 a $22.500. ¿Te sirve esa?',
+   add:[[2,'Powerade 500 ml x6 Azul','$6.500 el bulto',13000],[1,'Powerade 500 ml x6 Frutos rojos','$6.500 el bulto',6500]],st:['Armando el pedido','']},
+  {c:'Sí, dale'},
+  {a:'Perfecto, te confirmo:\n• 2 bultos Powerade 500 ml Azul x6 = $13.000\n• 1 bulto Powerade 500 ml Frutos rojos x6 = $6.500\n• 1 bulto Coca Zero 2,5 L x6 = $22.500\nTotal: $42.000\n¿Para qué día y a qué dirección?',
+   add:[[1,'Coca Zero 2,5 L x6','$22.500 el bulto',22500]],st:['Falta dirección y día','']},
+  {c:'El viernes, a Libertador 14500, Martínez',dir:'Libertador 14500, Martínez',dia:'Viernes'},
+  {a:'Agendado para el viernes en Libertador 14500, Martínez. Total $42.000. ¡Gracias!',st:['Listo para el reparto','ok']}
+ ]}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,run=0,total=0;
+const tabs=$('tabs'),chat=$('chat');
+tabs.innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${s.tab}</button>`).join('');
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const scroll=()=>{chat.scrollTop=chat.scrollHeight};
+function bubble(kind,text,time){const d=document.createElement('div');d.className='msg '+kind;
+ if(kind==='a'){const w=document.createElement('span');w.className='who';w.textContent='Asistente Ferraro';d.append(w)}
+ d.append(document.createTextNode(text));const t=document.createElement('span');t.className='t';t.textContent=time;d.append(t);chat.append(d);scroll()}
+function status(txt,cls){const e=$('ost');e.textContent=txt;e.className='st'+(cls?' '+cls:'')}
+function resetOrder(s){total=0;$('ocli').textContent=s.cli;$('odir').textContent='—';$('odia').textContent='—';
+ $('oitems').innerHTML='<div class="empty">Todavía no hay productos.</div>';$('otot').hidden=false;$('otot').querySelector('b').textContent='$0';
+ $('otitle').textContent='Pedido para el reparto';status('Esperando pedido','')}
+function addItem([q,name,unit,sum]){const box=$('oitems');box.querySelector('.empty')?.remove();
+ const r=document.createElement('div');r.className='row';
+ const a=document.createElement('span');a.className='q';a.textContent=q;
+ const b=document.createElement('span');b.textContent=name;const sm=document.createElement('small');sm.textContent=unit;b.append(sm);
+ const c=document.createElement('span');c.className='m';c.textContent=money(sum);
+ r.append(a,b,c);box.append(r);total+=sum;$('otot').querySelector('b').textContent=money(total)}
+async function play(i){
+ const id=++run;cur=i;const s=S[i];
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ chat.innerHTML='';const day=document.createElement('div');day.className='day';day.textContent='Hoy';chat.append(day);
+ resetOrder(s);$('state').textContent='en línea';
+ let [h,m]=s.time.split(':').map(Number);
+ const clock=()=>{m++;if(m>59){m=0;h=(h+1)%24}return h+':'+String(m).padStart(2,'0')};
+ await wait(600);
+ for(const st of s.steps){
+  if(id!==run)return;
+  if(st.c){await wait(900);if(id!==run)return;bubble('c',st.c,clock());
+   if(st.dir){$('odir').textContent=st.dir;$('odia').textContent=st.dia}}
+  else{await wait(500);if(id!==run)return;$('state').textContent='escribiendo…';
+   const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.append(ty);scroll();
+   await wait(1300+Math.min(st.a.length*8,1400));ty.remove();if(id!==run)return;$('state').textContent='en línea';
+   bubble('a',st.a,h+':'+String(m).padStart(2,'0'));
+   if(st.add)st.add.forEach(addItem);
+   if(st.note){$('otitle').textContent='Consulta para un vendedor';$('oitems').innerHTML='';
+    const r=document.createElement('div');r.className='row';r.style.gridTemplateColumns='minmax(0,1fr)';
+    const b=document.createElement('span');b.textContent=st.note[1];const sm=document.createElement('small');sm.textContent='Precio por pallet: lo responde un vendedor';b.append(sm);r.append(b);$('oitems').append(r);$('otot').hidden=true}
+   if(st.st)status(...st.st)}
+ }
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.i)});
+$('again').onclick=()=>play(cur);
+$('next').onclick=()=>play((cur+1)%S.length);
+play(0);
+}
+</script>
+</body>
+</html>
