@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo de consultas de repuestos por WhatsApp · CHEVCAR</title>
+<meta name="claude:search" content="Demo de un asistente que atiende consultas de repuestos por WhatsApp para una casa de repuestos. Un celular con un chat estilo WhatsApp reproduce conversaciones de ejemplo y, al lado, se completa la ficha que recibe el vendedor. Tres ejemplos: un taller del interior, un particular que pregunta por el envío y una consulta fuera de horario. Debajo, información sobre MAR Technologies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f3fa8,#0a1c45);--ink:#fff;--soft:light-dark(#d6e3ff,#b8c8ee);--card:light-dark(#fff,#121a2b);--cink:light-dark(#141821,#eef2fa);--muted:light-dark(#5d6678,#a9b3c6);--line:light-dark(#e6e9f0,#28324a);--band:light-dark(#f2f5fb,#0d1322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 32px}
+.kick{color:var(--soft);font-size:14px;margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;margin:0 0 10px}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 22px;font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button,.ctl button{font:inherit;font-weight:600;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.tabs button{background:rgba(255,255,255,.14);color:#fff}
+.tabs button[aria-pressed=true]{background:#fff;color:#0f3fa8}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.phone{background:#111;border-radius:34px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.screen{border-radius:26px;overflow:hidden;background:#efe7dd;display:flex;flex-direction:column;height:min(640px,68svh)}
+.bar{background:#0b5c4f;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:38px;height:38px;border-radius:50%;background:#0f3fa8;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.bar b{display:block;font-size:16px;line-height:1.2}
+.bar small{color:#cfe9e3;font-size:13px}
+.chat{flex:1;overflow-y:auto;padding:14px 10px 18px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background-color:#efe7dd;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.day{align-self:center;background:#fff;color:#555;font-size:13px;border-radius:8px;padding:3px 10px;margin-bottom:6px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg{max-width:84%;padding:7px 10px 5px;border-radius:10px;font-size:15px;line-height:1.38;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;animation:pop .25s ease-out}
+.msg.c{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
+.msg.a{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.msg .t{display:block;text-align:right;font-size:12px;color:#777;margin-top:2px}
+.msg .who{display:block;font-size:12px;font-weight:600;color:#0b7a5c;margin-bottom:1px}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.input{background:#f0f0f0;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.input span{flex:1;background:#fff;border-radius:20px;padding:8px 14px;color:#999;font-size:15px}
+.input em{width:38px;height:38px;border-radius:50%;background:#0b5c4f;flex:none}
+.ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctl .p{background:#fff;color:#0f3fa8}
+.ctl .s{background:rgba(255,255,255,.14);color:#fff}
+.order{background:var(--card);color:var(--cink);border-radius:18px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.order h2{margin:0 0 2px;font-size:22px;line-height:1.15}
+.order .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-radius:999px;padding:5px 12px;background:light-dark(#f1f3f7,#1e2638);color:var(--muted);margin-bottom:16px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.st.ok{background:light-dark(#e3f6ea,#123323);color:light-dark(#137a3a,#6fdc98)}
+.st.vend{background:light-dark(#fff1dc,#3a2a10);color:light-dark(#9a5a00,#ffc067)}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;margin:0}
+dt{color:var(--muted);font-size:14px}
+dd{margin:0;font-weight:500}
+.why{margin-top:22px;display:grid;gap:10px}
+.why p{margin:0;color:var(--soft);font-size:15px;padding-left:14px;border-left:3px solid rgba(255,255,255,.35)}
+.why b{color:#fff}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0}
+.about{background:var(--band);color:var(--cink)}
+.about .in{max-width:1040px;margin:0 auto;padding:40px 16px 44px}
+.about h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800}
+.about .intro{max-width:64ch;margin:0 0 22px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card small{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.card b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px}
+.card p{margin:0;font-size:15px}
+.card ol{margin:0;padding-left:1.2em;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.cta .p{background:#0f3fa8;color:#fff}
+.cta .s{border:2px solid light-dark(#0f3fa8,#8fb0ff);color:light-dark(#0f3fa8,#cfe0ff)}
+.cta a:focus-visible{outline-color:#0f3fa8}
+footer{max-width:1040px;margin:0 auto;padding:18px 16px 30px;color:var(--soft);font-size:14px}
+footer a{color:#fff;font-weight:600}
+@media(max-width:760px){.stage,.cards{grid-template-columns:minmax(0,1fr)}.phone{border-radius:28px;padding:7px}.screen{border-radius:22px;height:62svh}main{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="kick">Demo preparada por MAR Technologies para CHEVCAR</p>
+  <h1>Consultas de repuestos por WhatsApp, resueltas antes de llegar al vendedor</h1>
+  <p class="lead">El asistente pide modelo y año, confirma qué pieza corresponde, responde stock y precio, y le deja al vendedor la consulta lista para cobrar y despachar.</p>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Ejemplos"></div>
+
+  <div class="stage">
+    <div>
+      <div class="phone">
+        <div class="screen">
+          <div class="bar"><div class="av" aria-hidden="true">CH</div><div><b>CHEVCAR</b><small id="state">en línea</small></div></div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="input" aria-hidden="true"><span>Mensaje</span><em></em></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <button class="s" id="again">Repetir</button>
+        <button class="p" id="next">Siguiente ejemplo</button>
+      </div>
+    </div>
+
+    <section class="order" aria-live="polite">
+      <h2>Lo que recibe el vendedor</h2>
+      <p class="sub">Se completa sola mientras el cliente escribe.</p>
+      <span class="st" id="ost">Esperando consulta</span>
+      <dl id="ofields"></dl>
+    </section>
+  </div>
+
+  <div class="why">
+    <p><b>Usa su lista y su stock.</b> Responde solo con lo que ustedes cargan; si no está seguro de la pieza, la pasa a una persona.</p>
+    <p><b>No reemplaza al vendedor.</b> Le ahorra el ida y vuelta de preguntas y le deja la venta armada.</p>
+    <p><b>Atiende fuera de horario.</b> Toma la consulta completa y la deja lista para el primer turno.</p>
+  </div>
+  <p class="note">Los precios de esta demo son de ejemplo: no usa su lista real.</p>
+</main>
+
+<section class="about">
+  <div class="in">
+    <h2>Sobre MAR Technologies</h2>
+    <p class="intro">Soy Joel Rabassa. Trabajo todos los días con vehículos en un taller y lubricentro, y desde MAR Technologies desarrollo software para pymes: asistentes de WhatsApp con IA, webs y cotizadores.</p>
+    <div class="cards">
+      <div class="card"><small>Caso real</small><b>De 4 horas a 3 minutos</b><p>Una casa de repuestos que vende en Mercado Libre carga 50 a 60 ventas por día con MAR Ventas, en lugar de pasarlas a mano.</p></div>
+      <div class="card"><small>En desarrollo</small><b>Selector de aceite</b><p>Para una marca de lubricantes argentina, una app que recomienda el aceite correcto según el vehículo.</p></div>
+      <div class="card"><small>Cómo trabajamos</small><ol><li>Charla corta, sin costo.</li><li>Propuesta por escrito con precio cerrado.</li><li>50% al aprobar.</li><li>50% al entregar, con 30 días de soporte.</li></ol></div>
+    </div>
+    <div class="cta">
+      <a class="p" href="https://wa.me/5491126759958?text=Hola%20Joel%2C%20vi%20la%20demo%20para%20CHEVCAR." target="_blank" rel="noopener">Hablar por WhatsApp con Joel</a>
+      <a class="s" href="https://martechnologies.ar/" target="_blank" rel="noopener">martechnologies.ar</a>
+    </div>
+  </div>
+</section>
+<footer>Conversaciones de ejemplo: los clientes y los precios son inventados, y la demo no está conectada a los sistemas de CHEVCAR. Demo preparada por MAR Technologies · <a href="https://martechnologies.ar">martechnologies.ar</a></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=[
+ {tab:'Taller del interior',time:'9:14',steps:[
+  {c:'Hola, soy de un taller de Rosario. Necesito kit de distribución para Onix 1.4 2016. ¿Tienen?',f:{Cliente:'Taller, Rosario',Vehículo:'Chevrolet Onix 1.4, 2016'}},
+  {a:'¡Hola! Para Onix 1.4 2016 tenemos kit de distribución Gates con tensor, en stock: $95.000.\n¿Lo querés con bomba de agua? Es lo que se suele cambiar junto con el kit.',
+   f:{Pieza:'Kit de distribución con tensor','Marca y stock':'Gates, en stock',Precio:'$95.000'},st:['Armando la consulta','']},
+  {c:'Sí, con bomba. ¿Me hacen factura A y lo mandan a Rosario?'},
+  {a:'Sí, hacemos factura A. Kit + bomba de agua: $143.000.\nEnviamos a todo el país. Te paso con un vendedor para coordinar el envío y el pago.',
+   f:{Pieza:'Kit de distribución + bomba de agua',Precio:'$143.000',Envío:'A Rosario, con factura A'},st:['Listo para cobrar y despachar','ok']}
+ ]},
+ {tab:'Envío a Neuquén',time:'11:32',steps:[
+  {c:'Buenas, ¿tienen pastillas de freno delanteras para Gol Trend 2014?',f:{Cliente:'Particular, Neuquén',Vehículo:'Volkswagen Gol Trend, 2014'}},
+  {a:'¡Hola! Sí, para Gol Trend 2014 tenemos pastillas delanteras en stock: $38.000 el juego.',
+   f:{Pieza:'Pastillas de freno delanteras','Marca y stock':'En stock',Precio:'$38.000 el juego'},st:['Armando la consulta','']},
+  {c:'Estoy en Neuquén. ¿Cuánto sale el envío y cómo pago?'},
+  {a:'Aceptamos tarjeta en cuotas o contado. El envío a Neuquén lo coordina un vendedor según el transporte que te quede mejor. Ya le paso tu consulta y te escribe por este mismo chat.',
+   f:{Envío:'A Neuquén, falta elegir transporte'},st:['Pasa a un vendedor','vend']}
+ ]},
+ {tab:'Sábado a la tarde',time:'15:20',steps:[
+  {c:'Hola, necesito una bobina de encendido para Audi A4 2010',f:{Cliente:'Particular, CABA',Vehículo:'Audi A4, 2010'}},
+  {a:'¡Hola! Para confirmar la pieza exacta de tu A4 necesito el número de chasis. ¿Me lo pasás?',st:['Pidiendo datos','']},
+  {c:'WAUZZZ8K9AA000000',f:{Chasis:'WAUZZZ8K9AA000000'}},
+  {a:'Gracias. Ahora estamos cerrados: atendemos de lunes a viernes de 8 a 17:30 y sábados de 8:30 a 13.\nEl lunes a primera hora un vendedor te confirma la pieza, el stock y el precio por este chat.',
+   f:{Pieza:'Bobina de encendido (a confirmar con el chasis)','Para cuándo':'Lunes a las 8'},st:['Pasa a un vendedor el lunes','vend']}
+ ]}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,run=0;
+const tabs=$('tabs'),chat=$('chat'),box=$('ofields');
+tabs.innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${s.tab}</button>`).join('');
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const scroll=()=>{chat.scrollTop=chat.scrollHeight};
+const order=['Cliente','Vehículo','Chasis','Pieza','Marca y stock','Precio','Envío','Para cuándo'];
+let data={};
+function draw(){box.innerHTML='';order.forEach(k=>{if(k in data||k==='Cliente'||k==='Vehículo'||k==='Pieza'||k==='Precio'){const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=data[k]||'—';box.append(dt,dd)}})}
+function setF(f){Object.assign(data,f);draw()}
+function bubble(kind,text,time){const d=document.createElement('div');d.className='msg '+kind;
+ if(kind==='a'){const w=document.createElement('span');w.className='who';w.textContent='Asistente CHEVCAR';d.append(w)}
+ d.append(document.createTextNode(text));const t=document.createElement('span');t.className='t';t.textContent=time;d.append(t);chat.append(d);scroll()}
+function status(txt,cls){const e=$('ost');e.textContent=txt;e.className='st'+(cls?' '+cls:'')}
+async function play(i){
+ const id=++run;cur=i;const s=S[i];
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ chat.innerHTML='';const day=document.createElement('div');day.className='day';day.textContent=i===2?'Sábado':'Hoy';chat.append(day);
+ data={};draw();status('Esperando consulta','');$('state').textContent='en línea';
+ let [h,m]=s.time.split(':').map(Number);
+ const clock=()=>{m++;if(m>59){m=0;h=(h+1)%24}return h+':'+String(m).padStart(2,'0')};
+ await wait(600);
+ for(const st of s.steps){
+  if(id!==run)return;
+  if(st.c){await wait(900);if(id!==run)return;bubble('c',st.c,clock());if(st.f)setF(st.f)}
+  else{await wait(500);if(id!==run)return;$('state').textContent='escribiendo…';
+   const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.append(ty);scroll();
+   await wait(1300+Math.min(st.a.length*8,1400));ty.remove();if(id!==run)return;$('state').textContent='en línea';
+   bubble('a',st.a,h+':'+String(m).padStart(2,'0'));
+   if(st.f)setF(st.f);
+   if(st.st)status(...st.st)}
+ }
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.i)});
+$('again').onclick=()=>play(cur);
+$('next').onclick=()=>play((cur+1)%S.length);
+play(0);
+}
+</script>
+</body>
+</html>
