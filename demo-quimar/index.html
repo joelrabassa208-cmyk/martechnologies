@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo del asistente de WhatsApp · Quimar</title>
+<meta name="claude:search" content="Demo de un asistente de WhatsApp para un mayorista de artículos de limpieza. Un celular con un chat estilo WhatsApp reproduce conversaciones de ejemplo y, al lado, se ve el pedido o la ficha del cliente que se arma sola. Tres ejemplos: consulta de precio y stock, alta de un cliente nuevo y una consulta que pasa a una persona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#123a86,#0a1d45);--ink:#fff;--soft:light-dark(#d6e2fb,#b7c7ea);--card:light-dark(#fff,#121a2c);--cink:light-dark(#16203a,#eef2fb);--muted:light-dark(#5f6b84,#a8b3cb);--line:light-dark(#e7ebf3,#2a3550);--red:#e2202f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 32px}
+.kick{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:3px 10px;margin-bottom:12px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;margin:0 0 10px}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 22px;font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button,.ctl button{font:inherit;font-weight:600;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.tabs button{background:rgba(255,255,255,.14);color:#fff}
+.tabs button[aria-pressed=true]{background:#fff;color:#123a86}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.phone{background:#0d0f14;border-radius:34px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.screen{border-radius:26px;overflow:hidden;background:#efe7dd;display:flex;flex-direction:column;height:min(640px,68svh)}
+.bar{background:#0b5c4f;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:38px;height:38px;border-radius:50%;background:#123a86;border:2px solid #fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.bar b{display:block;font-size:16px;line-height:1.2}
+.bar small{color:#cfe9e3;font-size:13px}
+.chat{flex:1;overflow-y:auto;padding:14px 10px 18px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background-color:#efe7dd;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.day{align-self:center;background:#fff;color:#555;font-size:13px;border-radius:8px;padding:3px 10px;margin-bottom:6px;box-shadow:0 1px 1px rgba(0,0,0,.08);text-align:center}
+.msg{max-width:86%;padding:7px 10px 5px;border-radius:10px;font-size:15px;line-height:1.38;color:#111;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;animation:pop .25s ease-out}
+.msg.c{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
+.msg.a{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.msg .t{display:block;text-align:right;font-size:12px;color:#777;margin-top:2px}
+.msg .who{display:block;font-size:12px;font-weight:600;color:#123a86;margin-bottom:1px}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.input{background:#f0f0f0;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.input span{flex:1;background:#fff;border-radius:20px;padding:8px 14px;color:#999;font-size:15px}
+.input em{width:38px;height:38px;border-radius:50%;background:#0b5c4f;flex:none}
+.ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctl .p{background:#fff;color:#123a86}
+.ctl .s{background:rgba(255,255,255,.14);color:#fff}
+.order{background:var(--card);color:var(--cink);border-radius:18px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.25);scroll-margin-top:16px}
+.order h2{margin:0 0 2px;font-size:22px;line-height:1.15}
+.order .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-radius:999px;padding:5px 12px;background:light-dark(#f1f3f8,#1f2940);color:var(--muted);margin-bottom:16px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.st.ok{background:light-dark(#e3f6ea,#123323);color:light-dark(#137a3a,#6fdc98)}
+.st.vend{background:light-dark(#fff1dc,#3a2a10);color:light-dark(#9a5a00,#ffc067)}
+.st.new{background:light-dark(#e6eeff,#1a2a55);color:light-dark(#123a86,#9fbcff)}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;margin:0 0 16px}
+dt{color:var(--muted);font-size:14px}
+dd{margin:0;font-weight:500}
+dd small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px;background:light-dark(#eef1f6,#232d45);color:var(--muted)}
+.tag.n{background:var(--red);color:#fff}
+.items{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline;animation:pop .3s ease-out}
+.row .q{font-weight:800;font-size:18px}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row .m{font-weight:600;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;font-size:15px;color:var(--muted)}
+.tot b{font-size:30px;color:var(--cink);font-weight:800}
+.empty{color:var(--muted);font-size:15px;padding:14px 0}
+.why{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.why p{margin:0;color:var(--soft);font-size:15px;padding-left:14px;border-left:3px solid var(--red)}
+.why b{color:#fff;display:block}
+.peek{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:none;font:inherit;font-weight:600;font-size:15px;border:0;border-radius:999px;min-height:44px;padding:0 18px;background:#fff;color:#123a86;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+footer{max-width:1040px;margin:0 auto;padding:6px 16px 30px;color:var(--soft);font-size:14px}
+footer a{color:#fff;font-weight:600}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.phone{border-radius:28px;padding:7px}.screen{border-radius:22px;height:60svh}main{padding-top:20px}.peek.on{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <span class="kick">Demo para Quimar</span>
+  <h1>Su WhatsApp mayorista, atendido al momento</h1>
+  <p class="lead">Así respondería el asistente a los comercios: precio y stock de su lista, alta del cliente nuevo y el pedido armado con el día de reparto de su zona, sin copiar nada a mano.</p>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Ejemplos"></div>
+
+  <div class="stage">
+    <div>
+      <div class="phone">
+        <div class="screen">
+          <div class="bar"><div class="av" aria-hidden="true">Q</div><div><b>Quimar Mayorista</b><small id="state">en línea</small></div></div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="input" aria-hidden="true"><span>Mensaje</span><em></em></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <button class="s" id="again">Repetir</button>
+        <button class="p" id="next">Siguiente ejemplo</button>
+      </div>
+    </div>
+
+    <section class="order" id="order" aria-live="polite">
+      <h2 id="otitle">Pedido armado</h2>
+      <p class="sub" id="osub">Se arma solo mientras el cliente escribe.</p>
+      <span class="st" id="ost">Esperando pedido</span>
+      <dl id="odl"></dl>
+      <div class="items" id="oitems"><div class="empty">Todavía no hay productos.</div></div>
+      <div class="tot" id="otot"><span>Total</span><b>$0</b></div>
+    </section>
+  </div>
+
+  <div class="why">
+    <p><b>Precio y stock al instante</b>Responde con su lista y su stock, también de noche y los domingos, fuera del horario de atención.</p>
+    <p><b>El cliente nuevo queda dado de alta</b>Pide los datos que ustedes usan y lo asigna al día de reparto de su zona.</p>
+    <p><b>Lo que necesita una persona, pasa a una persona</b>Envíos al interior, precios especiales o reclamos van al equipo, con la consulta ya resumida.</p>
+  </div>
+</main>
+<button class="peek" id="peek">Ver el pedido ↓</button>
+<footer>Conversaciones de ejemplo: los precios, el stock, los clientes y las direcciones son inventados. Los rubros, los días de reparto por zona y el mínimo para el interior salen de quimar.com.ar. Demo preparada por MAR Technologies · <a href="https://martechnologies.ar">martechnologies.ar</a></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('es-AR');
+const S=[
+ {tab:'Precio y stock',title:'Pedido armado',cli:['Autoservicio Don Carlos','Registrado'],time:'21:40',day:'Hoy · fuera de horario',
+  fields:[['Dirección','Av. Mitre 4310, Berazategui','Ya estaba en su ficha'],['Entrega','—','']],steps:[
+  {c:'Hola! tienen percarbonato de 5 kg? y cuánto está el aromatizante Saphirus'},
+  {a:'¡Hola Carlos! Sí, hay stock:\n• Percarbonato Química Quimar 5 kg: $18.900 (quedan 14)\n• Aromatizante Saphirus en aerosol, caja x12: $45.600 ($3.800 c/u), fragancias surtidas\n¿Qué te preparo?'},
+  {c:'2 de percarbonato y 1 caja de saphirus. y 3 bultos de bolsas de consorcio'},
+  {a:'Las bolsas de consorcio las tenemos en 60x90 y 80x110. ¿Cuál llevás?',
+   add:[[2,'Percarbonato Química Quimar 5 kg','$18.900 c/u',37800],[1,'Aromatizante Saphirus aerosol x12','$45.600 la caja',45600]],st:['Armando el pedido','']},
+  {c:'60x90'},
+  {a:'Perfecto, te confirmo:\n• 2 Percarbonato 5 kg = $37.800\n• 1 caja Saphirus x12 = $45.600\n• 3 bultos bolsas de consorcio 60x90 (x20 paq.) = $63.000\nTotal: $146.400\nEl reparto pasa por Berazategui el viernes. ¿Lo dejo confirmado para ese día?',
+   add:[[3,'Bolsas de consorcio 60x90, bulto x20','$21.000 el bulto',63000]],set:{Entrega:['Viernes','Reparto Avellaneda, Berazategui y Quilmes']},st:['Esperando confirmación','']},
+  {c:'Sí dale'},
+  {a:'Listo, queda confirmado para el viernes en Av. Mitre 4310. Total $146.400. ¡Gracias, Carlos!',st:['Listo para preparar','ok']}
+ ]},
+ {tab:'Cliente nuevo',title:'Alta de cliente y pedido',cli:['Comercio nuevo',''],time:'10:15',day:'Hoy',
+  fields:[['Dirección','—',''],['Recibe','—',''],['Factura','—',''],['Entrega','—','']],steps:[
+  {c:'Hola, tengo una limpiería en Hudson. Quiero empezar a comprarles, cómo hago?'},
+  {a:'¡Hola! Te doy de alta ahora mismo. Pasame:\n• Nombre del comercio\n• Dirección\n• Quién recibe el pedido\n• Si facturás A o B',st:['Pidiendo datos del cliente','new']},
+  {c:'Limpiería Brillo, calle 159 n° 5520, Hudson. Recibe Sandra. Factura B',
+   cli:['Limpiería Brillo','Nuevo, dado de alta'],set:{Dirección:['Calle 159 n° 5520, Hudson',''],Recibe:['Sandra',''],Factura:['B','']}},
+  {a:'Listo, ya quedaste dado de alta como Limpiería Brillo. A Hudson el reparto pasa los martes.\n¿Te mando la lista de precios o ya tenés un pedido?',
+   set:{Entrega:['Martes','Reparto El Pato, Hudson y Gutiérrez']},st:['Cliente dado de alta','ok']},
+  {c:'Necesito 2 bultos de rejillas y 10 kg de ácido cítrico'},
+  {a:'Te confirmo:\n• 2 bultos de rejilla de algodón x12 a $9.600 = $19.200\n• Ácido cítrico Química Quimar: va en bolsas de 5 kg a $14.500, te pongo 2 = $29.000\nTotal: $48.200, para el martes. ¿Lo confirmo?',
+   add:[[2,'Rejilla de algodón, bulto x12','$9.600 el bulto',19200],[2,'Ácido cítrico Química Quimar 5 kg','$14.500 c/u',29000]],st:['Esperando confirmación','']},
+  {c:'Sí, perfecto'},
+  {a:'Confirmado. El martes te llega a calle 159 n° 5520 y lo recibe Sandra. ¡Bienvenidos a Quimar!',st:['Listo para preparar','ok']}
+ ]},
+ {tab:'Pasa a una persona',title:'Consulta para el equipo',cli:['Bazar La Estación','Nuevo'],time:'14:20',day:'Hoy',
+  fields:[['Destino','—',''],['Le interesa','—','']],steps:[
+  {c:'Buenas, tengo un bazar en Chivilcoy. Hacen envíos para allá? Necesito baldes con tapa y mopas'},
+  {a:'¡Hola! Sí, al interior mandamos por transporte. El mínimo habitual es de $150.000.\nLos baldes con tapa y las mopas están en stock. El transporte y el costo del envío los coordina una persona del equipo: ya le paso tu consulta y te escribe por este chat.',
+   set:{Destino:['Chivilcoy, por transporte','Mínimo habitual para el interior: $150.000'],'Le interesa':['Baldes con tapa y mopas','Los dos con stock']},st:['Pasa a una persona del equipo','vend']},
+  {c:'Dale, gracias. Mi nombre es Rubén'},
+  {a:'Gracias, Rubén. Ya quedó el aviso con tu consulta, así no tenés que explicar todo de nuevo.',st:['Avisado al equipo','vend']}
+ ]}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,run=0,total=0,hasItems=false;
+const tabs=$('tabs'),chat=$('chat');
+tabs.innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${s.tab}</button>`).join('');
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const scroll=()=>{chat.scrollTop=chat.scrollHeight};
+function bubble(kind,text,time){const d=document.createElement('div');d.className='msg '+kind;
+ if(kind==='a'){const w=document.createElement('span');w.className='who';w.textContent='Asistente Quimar';d.append(w)}
+ d.append(document.createTextNode(text));const t=document.createElement('span');t.className='t';t.textContent=time;d.append(t);chat.append(d);scroll()}
+function status(txt,cls){const e=$('ost');e.textContent=txt;e.className='st'+(cls?' '+cls:'')}
+function dd(key,val,note,tag){const d=document.createElement('dd');d.dataset.k=key;d.textContent=val;
+ if(tag){const s=document.createElement('span');s.className='tag'+(/Nuevo/.test(tag)?' n':'');s.textContent=tag;d.append(s)}
+ if(note){const s=document.createElement('small');s.textContent=note;d.append(s)}return d}
+function setField(key,val,note,tag){const old=$('odl').querySelector(`dd[data-k="${key}"]`);if(old)old.replaceWith(dd(key,val,note,tag))}
+function resetOrder(s){total=0;hasItems=false;peekUpdate();
+ const dl=$('odl');dl.innerHTML='';
+ [['Cliente',s.cli[0],'',s.cli[1]],...s.fields.map(f=>[f[0],f[1],f[2],''])].forEach(([k,v,n,t])=>{const dt=document.createElement('dt');dt.textContent=k;dl.append(dt,dd(k,v,n,t))});
+ $('otitle').textContent=s.title;
+ const consult=s.tab==='Pasa a una persona';
+ $('osub').textContent=consult?'El equipo la recibe resumida, lista para contestar.':'Se arma solo mientras el cliente escribe.';
+ $('oitems').innerHTML=consult?'':'<div class="empty">Todavía no hay productos.</div>';$('oitems').hidden=consult;
+ $('otot').hidden=consult;$('otot').querySelector('b').textContent='$0';status('Esperando mensaje','')}
+function addItem([q,name,unit,sum]){const box=$('oitems');box.querySelector('.empty')?.remove();
+ const r=document.createElement('div');r.className='row';
+ const a=document.createElement('span');a.className='q';a.textContent=q;
+ const b=document.createElement('span');b.textContent=name;const sm=document.createElement('small');sm.textContent=unit;b.append(sm);
+ const c=document.createElement('span');c.className='m';c.textContent=money(sum);
+ r.append(a,b,c);box.append(r);total+=sum;$('otot').querySelector('b').textContent=money(total);hasItems=true;peekUpdate()}
+const peek=$('peek');let orderVisible=false;
+function peekUpdate(){peek.textContent=hasItems?'Ver el pedido · '+money(total)+' ↓':'Ver el panel ↓';peek.classList.toggle('on',!orderVisible&&cur!==null&&started)}
+let started=false;
+const io=new IntersectionObserver(es=>{orderVisible=es[0].isIntersecting;peekUpdate()},{threshold:.25});io.observe($('order'));
+peek.onclick=()=>$('order').scrollIntoView({behavior:reduce?'auto':'smooth'});
+async function play(i){
+ const id=++run;cur=i;const s=S[i];started=true;
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ chat.innerHTML='';const day=document.createElement('div');day.className='day';day.textContent=s.day;chat.append(day);
+ resetOrder(s);$('state').textContent='en línea';
+ let [h,m]=s.time.split(':').map(Number);
+ const clock=()=>{m++;if(m>59){m=0;h=(h+1)%24}return h+':'+String(m).padStart(2,'0')};
+ await wait(600);
+ for(const st of s.steps){
+  if(id!==run)return;
+  if(st.c){await wait(900);if(id!==run)return;bubble('c',st.c,clock())}
+  else{await wait(500);if(id!==run)return;$('state').textContent='escribiendo…';
+   const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.append(ty);scroll();
+   await wait(1300+Math.min(st.a.length*8,1400));ty.remove();if(id!==run)return;$('state').textContent='en línea';
+   bubble('a',st.a,h+':'+String(m).padStart(2,'0'));
+   if(st.add)st.add.forEach(addItem)}
+  if(st.cli)setField('Cliente',st.cli[0],'',st.cli[1]);
+  if(st.set)for(const [k,[v,n]] of Object.entries(st.set))setField(k,v,n,'');
+  if(st.st)status(...st.st)
+ }
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.i)});
+$('again').onclick=()=>play(cur);
+$('next').onclick=()=>play((cur+1)%S.length);
+play(0);
+}
+</script>
+</body>
+</html>
