@@ -266,3 +266,61 @@ a{color:#8DB6FF}a:hover{color:#C9DCFF}
 .seq-on .seq-hero-in{width:100%;zoom:var(--ajuste,1)}
 .seq-on .seq-face{display:block!important}
 .seq-on .seq-face,.seq-on .seq-bow,.seq-on .seq-out li,.seq-on .seq-top,.seq-on .seq-con,.seq-on .seq-pie{will-change:transform,opacity;opacity:0}
+
+/* ---------- Portada con película y celular (2026-12) ---------- */
+.peli{position:relative;background:#05070C}
+.peli .peli-fija{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#020814 url(pelicula-poster.webp) center/cover}
+.peli.peli-on{height:600vh}
+.peli.peli-on .peli-fija{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.peli canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.peli.peli-on canvas{display:block}
+.peli .peli-sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,7,12,.88) 0,rgba(5,7,12,.4) 45%,transparent 70%),linear-gradient(0deg,#05070C 0,transparent 25%)}
+.peli .peli-capa{position:absolute;left:0;right:0;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.peli .peli-ini{top:50%;transform:translateY(-50%)}
+.peli .peli-ini h1{max-width:14ch}
+.peli .peli-fin{bottom:8vh;text-align:center;opacity:0;visibility:hidden;padding:60px 20px;background:radial-gradient(60% 70% at 50% 60%,rgba(5,7,12,.85),transparent 75%)}
+.peli .peli-fin h2{margin:0 auto 24px;max-width:22ch;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;text-shadow:0 2px 30px #000}
+.peli:not(.peli-on) .peli-fin{display:none}
+.peli-palabras{position:absolute;list-style:none;margin:0;padding:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.peli:not(.peli-on) .peli-palabras{display:none}
+.peli-palabras li{font:600 clamp(15px,1.7vw,22px) 'Space Grotesk',sans-serif;color:#EAFCFF;text-shadow:0 0 18px rgba(61,214,245,.9),0 2px 10px #000;white-space:nowrap;opacity:0}
+.peli-guia{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:#AAB7CA;letter-spacing:.05em}
+.peli:not(.peli-on) .peli-guia{display:none}
+.peli-guia::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(#3DD6F5,transparent);animation:peliBaja 1.6s infinite}
+@keyframes peliBaja{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1)}100%{opacity:0}}
+.peli-carga{position:absolute;bottom:18px;right:20px;font-size:12px;color:#AAB7CA}
+@media(max-width:760px){.peli .peli-sombra{background:linear-gradient(0deg,rgba(5,7,12,.94) 0,rgba(5,7,12,.35) 55%,transparent 75%)}.peli .peli-ini{top:auto;bottom:9vh;transform:none}}
+
+.tel{position:relative;border-top:1px solid rgba(198,207,220,.10)}
+.tel .tel-fija{position:relative;overflow:hidden;background:#020814;padding:96px 0}
+.tel.tel-on{height:520vh}
+.tel.tel-on .tel-fija{position:sticky;top:0;height:100vh;height:100svh;padding:0}
+.tel .tel-fondo{position:absolute;inset:-4%;background:url(mostrador.webp) center/cover;transform-origin:50% 62%}
+.tel:not(.tel-on) .tel-fondo{filter:blur(14px) brightness(.45)}
+.tel .tel-velo{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(5,7,12,.2),rgba(5,7,12,.95));opacity:0}
+.tel .tel-titulo{position:absolute;top:13vh;left:0;right:0;text-align:center;opacity:0;padding:0 20px;z-index:4}
+.tel:not(.tel-on) .tel-titulo{position:relative;top:auto;opacity:1;margin-bottom:40px}
+.tel .tel-titulo h2{margin:0 auto 14px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,3.8vw,52px);line-height:1.06;letter-spacing:-.02em}
+.tel .tel-titulo p{margin:0 auto;max-width:640px;color:#AAB7CA;font-size:18px}
+.tel .tel-aparato{position:absolute;left:50%;top:50%;height:min(78vh,640px);aspect-ratio:461/900;z-index:3}
+.tel:not(.tel-on) .tel-aparato{position:relative;left:auto;top:auto;margin:0 auto;height:520px}
+.tel .tel-aparato img.tel-marco{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.tel .tel-pantalla{position:absolute;left:5%;right:5%;top:2.6%;bottom:2.6%;border-radius:9%/4.4%;overflow:hidden;background:#000;z-index:3;opacity:0;transition:opacity .4s}
+.tel .tel-pantalla.vis,.tel:not(.tel-on) .tel-pantalla{opacity:1}
+.tel .tel-pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.tel .tel-pantalla img.on,.tel:not(.tel-on) .tel-pantalla img:first-child{opacity:1}
+.tel .tel-textos{position:absolute;top:50%;transform:translateY(-50%);left:max(20px,calc(50% - 600px));width:min(380px,40vw);z-index:4}
+.tel .tel-textos>div{position:absolute;inset:auto 0;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.tel .tel-textos>div.on{opacity:1;transform:none}
+.tel .tel-textos small{color:#3DD6F5;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.tel .tel-textos h3{margin:8px 0 10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;line-height:1.2}
+.tel .tel-textos p{margin:0;color:#AAB7CA}
+.tel:not(.tel-on) .tel-textos{position:relative;top:auto;left:auto;transform:none;width:auto;max-width:900px;margin:40px auto 0;padding:0 20px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tel:not(.tel-on) .tel-textos>div{position:relative;opacity:1;transform:none}
+@media(max-width:800px){.tel.tel-on .tel-textos{left:16px;right:16px;width:auto;top:auto;bottom:3vh;transform:none}.tel.tel-on .tel-textos>div{bottom:0;background:rgba(5,7,12,.88);padding:14px;border-radius:14px}.tel .tel-aparato{height:min(52vh,440px)}.tel .tel-titulo{top:11vh}}
+.tel .story-result{position:relative;z-index:1}
+
+/* Fondos del local en las páginas interiores */
+.con-fondo{position:relative;isolation:isolate}
+.fondo-local{position:absolute;left:0;right:0;top:0;height:min(100vh,900px);z-index:-1;background:center/cover no-repeat;opacity:.42;pointer-events:none;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.fondo-local::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,12,.85),rgba(5,7,12,.3) 70%)}
